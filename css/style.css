@@ -39,6 +39,9 @@
 * {
   box-sizing: border-box;
 }
+html {
+  scroll-behavior: smooth;
+}
 body {
   margin: 0;
   background: var(--fundo);
@@ -347,9 +350,22 @@ tfoot {
   font-size: 0.9rem;
 }
 /* ===== ALERTAS ===== */
+.voltar-topo {
+  position: fixed;
+  bottom: calc(var(--espaco-2) + env(safe-area-inset-bottom, 0px));
+  right: calc(var(--espaco-2) + env(safe-area-inset-right, 0px));
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: var(--sombra);
+}
 #alertas {
   position: fixed;
-  bottom: var(--espaco-2);
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   right: var(--espaco-2);
   width: min(440px, calc(100% - 2rem));
   z-index: 10;
