@@ -1,46 +1,253 @@
-# Calculadora de Boleto Amil (estimativa)
+<div align="center">
 
-Ferramenta interna da corretora para estimar o primeiro boleto de um ou mais beneficiários. HTML, CSS e JavaScript puro, sem instalação, bibliotecas, Node ou build. Os dados permanecem na página: não há servidor, armazenamento persistente nem envio automático de mensagem.
+<img src="assets/logo-amil.png" alt="Amil" width="150" />
 
-## Como usar
+# 🧮 Calculadora de Boleto Amil
 
-Abra `index.html` por duplo clique ou acesse a publicação no GitHub Pages. Preencha nome, mensalidade (por exemplo, `975,50`) e início do plano. Adicione outros beneficiários se necessário e clique em **Calcular estimativa**. Confira a tabela e a memória de cálculo e use **Copiar mensagem** para colar o texto no WhatsApp. **Limpar tudo** remove os dados. Alterar dados de cálculo oculta resultados antigos.
+### 💜 Seu primeiro boleto, explicado em detalhes.
 
-O aviso de estimativa permanece visível e não pode ser fechado. O valor definitivo é exclusivamente o do boleto emitido pela Amil e pode ser diferente.
+Estimativa do primeiro boleto de planos de saúde, com detalhamento por beneficiário e mensagem pronta para compartilhar com o cliente.
 
-## Regras utilizadas
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)
+![MIT](https://img.shields.io/badge/Licença-MIT-461BFF?style=for-the-badge)
 
-- O ciclo vai de 04 de um mês a 03 do seguinte. O período proporcional inclui o dia de início e o dia final.
-- Proporcional = mensalidade ÷ 30 × dias, limitado a uma mensalidade. Não arredondamos a diária: cada proporcional é arredondado em centavos, meio para cima, antes da soma.
-- Início no dia 04 equivale a uma mensalidade cheia. **O prompt tem uma inconsistência:** a fórmula sozinha produziria menos de uma mensalidade nos ciclos de fevereiro com 28 ou 29 dias. A implementação prioriza a regra explícita do dia 04 e cobra a mensalidade inteira nesse caso; os dias civis continuam aparecendo na memória.
-- Soma-se exatamente uma mensalidade cheia do ciclo imediatamente seguinte ao de início.
-- Vencimento = primeiro dia 01 estritamente posterior ao início, inclusive se o início for dia 01. Beneficiários com vencimentos diferentes são identificados individualmente; o total passa a ser o agregado dos boletos.
-- Exemplo: início em 08/12/2026, titular de R$ 975,50 e filho de R$ 493,08: 27 dias, proporcionais de R$ 877,95 e R$ 443,77, totais de R$ 1.853,45 e R$ 936,85. Total: **R$ 2.790,30**, vencimento em 01/01/2027.
+### 🌐 [Acessar a calculadora online](https://jonasnunees.github.io/calculo-plano-de-saude/)
 
-## Arquivos e personalização
+</div>
 
-`index.html` contém a estrutura e carrega scripts clássicos em ordem: configuração, cálculo, mensagem, alertas, validação, interface, testes e inicialização. Todos usam somente o namespace global `window.CalcAmil`, sem módulos ES, permitindo abrir o arquivo localmente.
+> ⚠️ **Esta ferramenta apresenta uma estimativa.** Implementa as regras fornecidas pela corretora. O valor oficial é exclusivamente o do boleto emitido pela Amil, que pode ser diferente. Não é um documento oficial da operadora.
 
-A identidade visual usa o logo e a fonte Amil Typeface Regular obtidos no [portal institucional da Amil](https://institucional.amil.com.br/) em 09/12/2026. Os arquivos ficam em `assets/logo-amil.png` e `assets/fonts/AmilTypeface-Regular_WebOnly.woff2`, servidos localmente para funcionar também sem internet. Pesos em negrito são sintetizados pelo navegador a partir da fonte regular.
+## 🧭 Explore o projeto
 
-As cores observadas no portal são `#461BFF` (botões e links), `#0F0D59` (azul escuro), `#424242` (texto) e `#4A4F4F` (texto secundário). Fundos suaves, bordas e cores de estado são adaptações para a calculadora; não representam um manual oficial de marca. Os tokens continuam centralizados no `:root` de `css/style.css`.
+- [🎯 Sobre](#-sobre-o-projeto)
+- [📸 Desktop e mobile](#-telas-da-aplicação)
+- [✨ Funcionalidades](#-funcionalidades)
+- [🧾 Regras e exemplo](#-regras-de-cálculo)
+- [🛠️ Tecnologias](#️-tecnologias)
+- [🏗️ Arquitetura](#️-arquitetura)
+- [📂 Arquivos e pastas](#-estrutura-do-projeto)
+- [🎨 Identidade visual](#-identidade-visual)
+- [🧪 Testes](#-qualidade-e-testes)
 
-Fontes dos arquivos: https://institucional.amil.com.br/sites/institucional/files/amil.png e https://institucional.amil.com.br/themes/custom/amil_bootstrap/assets/fonts/AmilTypeface-Regular_WebOnly.woff2.
-Em `js/config.js`, ajuste `DIA_INICIO_CICLO`, `DIA_FIM_CICLO`, `BASE_DIAS`, `DIA_VENCIMENTO` e `CASAS_DECIMAIS`. Mantenha início e fim de ciclo consecutivos (ex.: 04 e 03) e datas válidas em todos os meses. A moeda BRL usa duas casas; alterações de precisão também exigem revisar textos e testes. Os textos de WhatsApp ficam em `js/mensagem.js`; validações em `js/validacao.js`; avisos em `js/alertas.js`; comportamento da tela em `js/interface.js`.
+## 🎯 Sobre o projeto
 
-## Testes
+O primeiro boleto pode reunir um período proporcional de utilização do plano e uma mensalidade cheia do ciclo seguinte. A calculadora torna essa composição visível: apresenta os dias considerados, os períodos, os valores individuais e o total estimado.
 
-Abra `index.html?testes=1` (ou acrescente `?testes=1` ao endereço publicado). O painel e o console exibem nomes, valores esperados, obtidos e passou/falhou. No console, também é possível executar `CalcAmil.testes.executar()`. Os testes exercitam apenas a lógica, sem depender dos campos da interface.
+Pensada para o atendimento de uma corretora, permite simular titular e dependentes em uma única tela e transformar o resultado em uma explicação para o cliente. O acesso é pelo navegador, em computadores e celulares.
 
-São cobertos o exemplo de referência, início no dia 02 e no dia 04, janeiro, fevereiro comum e bissexto, virada do ano, meio centavo, dízima, parsing de moeda, validações e mensagem. Todos os valores monetários esperados nos testes estão em centavos.
+## 📸 Telas da aplicação
 
-## Publicar no GitHub Pages
+Capturas reais com **dados fictícios de demonstração**. No celular, a tabela preserva suas colunas com rolagem horizontal.
 
-1. Crie um repositório no GitHub (ou use este).
-2. Envie `index.html`, `css`, `js`, o README e, quando disponível, `assets/logo-amil.png`, mantendo as pastas.
-3. Na página do repositório, acesse **Settings > Pages**.
-4. Em **Build and deployment**, selecione **Deploy from a branch**.
-5. Escolha a branch **main** e a pasta **/ (root)**, e clique em **Save**.
-6. Aguarde a publicação e abra o endereço informado pelo GitHub. Os caminhos relativos também funcionam em `https://usuario.github.io/repositorio/`.
+### 🖥️ Desktop — formulário
 
-O projeto não inclui taxas extras, PDF, impressão, login ou banco de dados. Não é uma validação dos critérios oficiais da operadora: implementa as regras fornecidas pela corretora.
+![Formulário no desktop com dois beneficiários fictícios](docs/screenshots/desktop-formulario.png)
+
+### 📊 Desktop — resultado e memória de cálculo
+
+![Resultado no desktop com valores individuais e memória de cálculo](docs/screenshots/desktop-resultado.png)
+
+### 📱 Mobile — formulário e resultado
+
+<p align="center">
+  <img src="docs/screenshots/mobile-formulario.png" alt="Formulário em tela de celular" width="320" />
+  <img src="docs/screenshots/mobile-resultado.png" alt="Resultado em tela de celular" width="320" />
+</p>
+
+## ✨ Funcionalidades
+
+| Recurso | O que oferece |
+| --- | --- |
+| 👨‍👩‍👧‍👦 Múltiplos beneficiários | Titular e dependentes com mensalidade e data de início individuais. |
+| 🧮 Cálculo automático | Proporcional, mensalidade cheia, total por pessoa e total agregado. |
+| 🗓️ Ciclos e vencimentos | Identificação dos períodos e vencimento de cada beneficiário. |
+| 🔎 Memória de cálculo | Explicação dos dias, períodos e valores considerados. |
+| 💬 Mensagem para o cliente | Texto para copiar e colar no WhatsApp, com responsável opcional. |
+| ✅ Validação | Erros associados aos campos e avisos para datas distantes. |
+| 🔄 Resultados atualizados | Alterar os dados oculta a estimativa anterior e limpa a mensagem antiga. |
+| 🧹 Limpar tudo | Reinício do preenchimento da simulação. |
+| ⬆️ Voltar ao topo | Botão exibido conforme a rolagem, com movimento suave. |
+| 📱 Responsividade | Layout adaptado a computadores e celulares. |
+
+### 🚀 Como usar no site
+
+1. Acesse a **[calculadora online](https://jonasnunees.github.io/calculo-plano-de-saude/)**.
+2. Informe, se desejar, o nome do cliente ou responsável.
+3. Preencha nome, mensalidade e início do plano de cada beneficiário.
+4. Clique em **Calcular estimativa** e confira o detalhamento.
+5. Use **Copiar mensagem** e cole a explicação no WhatsApp.
+
+📋 A mensagem só é compartilhada quando você a cola e envia no aplicativo desejado.
+
+## 🧾 Regras de cálculo
+
+| Regra | Comportamento |
+| --- | --- |
+| 📅 Ciclo | Do dia **04** de um mês ao dia **03** do seguinte. |
+| 🔢 Contagem | Inclui a data de início e o último dia do período proporcional. |
+| ➗ Base | Mensalidade ÷ **30 dias** × dias proporcionais. |
+| 🛑 Limite | O proporcional não ultrapassa uma mensalidade. |
+| 🗓️ Início no dia 04 | Uma mensalidade inteira, inclusive em fevereiro. A memória exibe os dias civis do ciclo. |
+| ➕ Ciclo seguinte | Soma exatamente **uma mensalidade cheia** do ciclo imediatamente seguinte. |
+| 💰 Arredondamento | Por beneficiário, em centavos, com meio centavo para cima. A diária não é arredondada antes da multiplicação. |
+| ⏰ Vencimento | Primeiro dia **01 estritamente posterior** ao início. Começando no dia 01, vence no dia 01 do mês seguinte. |
+| 👥 Vencimentos distintos | Exibidos individualmente; o total representa o agregado dos boletos. |
+
+### 📝 Exemplo prático
+
+Dois beneficiários com início em **08/12/2026**: **27 dias proporcionais**, até **03/01/2027**, e vencimento em **01/01/2027**.
+
+| Beneficiário | Mensalidade | Proporcional | Mensalidade seguinte | Total estimado |
+| --- | ---: | ---: | ---: | ---: |
+| Titular | R$ 975,50 | R$ 877,95 | R$ 975,50 | R$ 1.853,45 |
+| Dependente | R$ 493,08 | R$ 443,77 | R$ 493,08 | R$ 936,85 |
+| **Total** | **R$ 1.468,58** | **R$ 1.321,72** | **R$ 1.468,58** | **R$ 2.790,30** |
+
+O ciclo cheio seguinte vai de **04/01/2027 a 03/02/2027**. O vencimento segue sua regra própria.
+
+## 🛠️ Tecnologias
+
+| Tecnologia | Uso |
+| --- | --- |
+| 🌐 **HTML5** | Estrutura semântica, formulário, tabela e regiões de feedback. |
+| 🎨 **CSS3** | Variáveis de design, Grid/Flexbox, media queries e estados de foco. |
+| ⚡ **JavaScript puro** | Regras de negócio, validação, DOM e geração da mensagem. |
+| 🧮 **BigInt** | Aritmética inteira no proporcional e no arredondamento. |
+| 🇧🇷 **Intl.NumberFormat** | Formatação de valores em reais. |
+| 📋 **Clipboard API** | Cópia da mensagem, com alternativa baseada em seleção e `execCommand`. |
+| 🖼️ **SVG** | Ícones das redes sociais e do botão de voltar ao topo. |
+| 🔤 **WOFF2** | Fonte Amil Typeface incluída nos arquivos do site. |
+| 🚀 **GitHub Pages** | Hospedagem estática a partir da branch `main`, na raiz. |
+
+A aplicação não depende de frameworks, bibliotecas externas, gerenciador de pacotes ou etapa de build. Os arquivos são entregues diretamente ao navegador.
+
+## 🏗️ Arquitetura
+
+**Aplicação web estática com arquitetura modular por responsabilidades**, executada inteiramente no cliente. A lógica de negócio fica separada da apresentação; a interface coordena a validação, o cálculo e a exibição.
+
+Os scripts encapsulam suas funções em **IIFEs** e compartilham uma API pelo namespace **`window.CalcAmil`**. O HTML carrega scripts clássicos em ordem explícita, sem módulos ES ou empacotador.
+
+```mermaid
+flowchart TD
+    UI["Interface e eventos"] --> V["Validação"]
+    V --> C["Cálculo de datas e valores"]
+    C --> R["Resultado e memória"]
+    C --> M["Mensagem para o cliente"]
+    M --> P["Área de transferência"]
+    CFG["Configuração compartilhada"] -.-> V
+    CFG -.-> C
+    V --> A["Alertas e feedback"]
+```
+
+### 🧩 Decisões técnicas
+
+- **🧮 Domínio independente da tela:** o cálculo recebe dados validados e devolve valores e períodos, permitindo testes sem preencher o formulário.
+- **💵 Dinheiro em centavos:** inteiros representam os valores; `BigInt` evita arredondamentos intermediários na divisão proporcional. Há verificações dos limites de precisão.
+- **📅 Datas civis:** a leitura valida dia, mês e ano; a contagem usa dias em UTC para evitar diferenças de horário de verão.
+- **🖥️ Interface coordenadora:** lê entradas, chama os módulos e renderiza resultado, memória e mensagem.
+- **🛡️ Texto seguro:** nomes e textos dinâmicos são inseridos no DOM com `textContent`.
+- **⚙️ Configuração centralizada:** as constantes de negócio ficam em `config.js`.
+
+**Ordem dos scripts:** `config.js` → `calculo.js` → `mensagem.js` → `alertas.js` → `validacao.js` → `interface.js` → `testes.js` → `main.js`.
+
+## 📂 Estrutura do projeto
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| 📄 `index.html` | Página principal, formulário, resultado e carregamento dos scripts. |
+| 🎨 `css/style.css` | Identidade visual, componentes, responsividade e foco. |
+| ⚙️ `js/config.js` | Constantes de ciclo, base, vencimento, precisão e aviso. |
+| 🧮 `js/calculo.js` | Moeda, datas, ciclos, proporcional, vencimento e totais. |
+| 💬 `js/mensagem.js` | Períodos e composição da mensagem para o cliente. |
+| 🔔 `js/alertas.js` | Exibição e gerenciamento dos alertas. |
+| ✅ `js/validacao.js` | Validação dos dados e avisos de datas. |
+| 🖥️ `js/interface.js` | Campos dinâmicos, eventos, resultados, cópia e volta ao topo. |
+| 🧪 `js/testes.js` | Cenários automatizados com valores esperados e obtidos. |
+| ▶️ `js/main.js` | Inicialização e ativação opcional do painel de testes. |
+| 🖼️ `assets/logo-amil.png` | Logo da interface. |
+| 🔤 `assets/fonts/AmilTypeface-Regular_WebOnly.woff2` | Fonte da identidade visual. |
+| 📸 `docs/screenshots/` | Capturas desktop e mobile utilizadas neste README. |
+| 🚀 `.nojekyll` | Publicação direta dos arquivos estáticos no Pages. |
+| 📚 `README.md` | Apresentação e documentação. |
+| ⚖️ `LICENSE` | Licença MIT do código. |
+
+## 🎨 Identidade visual
+
+O logo e a fonte **Amil Typeface Regular** foram obtidos no [portal institucional da Amil](https://institucional.amil.com.br/) em **09/12/2026**. Os recursos são servidos com o próprio site; o navegador sintetiza os pesos em negrito a partir da fonte regular.
+
+| Cor | Aplicação |
+| --- | --- |
+| 💜 `#461BFF` | Ações principais, links e destaques. |
+| 💙 `#0F0D59` | Cor secundária e foco. |
+| 🖋️ `#424242` | Texto principal. |
+| 🔖 `#4A4F4F` | Texto secundário. |
+| 🤍 `#F7F7FA` | Fundo da calculadora. |
+
+Os tokens ficam em `:root` no CSS. Fundos suaves, bordas, cartões e cores de estado são adaptações para esta ferramenta e não constituem um manual oficial de marca.
+
+<details>
+<summary>🔗 Origem dos recursos visuais</summary>
+
+- [Logo Amil](https://institucional.amil.com.br/sites/institucional/files/amil.png)
+- [Amil Typeface Regular — WOFF2](https://institucional.amil.com.br/themes/custom/amil_bootstrap/assets/fonts/AmilTypeface-Regular_WebOnly.woff2)
+
+</details>
+
+## ♿ Acessibilidade e experiência
+
+- 🏷️ Campos com rótulos e erros associados por `aria-describedby`.
+- 🚨 Campos inválidos identificados e avisos com `aria-live`.
+- ⌨️ Foco visível e direcionado ao primeiro erro ou ao resultado.
+- 📊 Tabela com legenda, cabeçalhos e região de rolagem acessível por teclado.
+- 👁️ Aviso de estimativa sempre presente.
+- 🌀 Respeito à preferência de movimento reduzido ao voltar ao topo.
+- 🔗 Links externos identificados e com `noopener noreferrer`.
+
+Esses recursos estão implementados; não representam certificação formal de acessibilidade.
+
+## 🔒 Privacidade
+
+Os campos preenchidos e os cálculos permanecem na memória da página. A aplicação não possui backend, autenticação, banco de dados, analytics ou armazenamento persistente das simulações.
+
+O Pages entrega os arquivos estáticos. A calculadora não envia os campos a um servidor nem envia mensagens automaticamente. Ao recarregar ou fechar a página, a aplicação não recupera a simulação anterior.
+
+## 🧪 Qualidade e testes
+
+A suíte própria verifica as regras sem depender dos campos da interface. Consulte o **[painel de testes no site](https://jonasnunees.github.io/calculo-plano-de-saude/?testes=1)** ou execute `CalcAmil.testes.executar()` no console. Cada verificação mostra nome, esperado, obtido e sucesso ou falha.
+
+### ✅ Cenários cobertos
+
+- Exemplo com titular, dependente e soma dos valores.
+- Início nos dias 01, 02 e 04.
+- Janeiro, fevereiro comum, fevereiro bissexto e virada de ano.
+- Vencimentos, limite de uma mensalidade e ciclo inteiro em fevereiro.
+- Dízimas, meio centavo e arredondamento por beneficiário.
+- Conversão de moeda e rejeição de entradas inválidas.
+- Nome, mensalidade, datas impossíveis e avisos de datas distantes.
+- Conteúdo da mensagem e aviso de estimativa.
+
+## 🚀 Hospedagem
+
+A publicação usa **GitHub Pages**, com origem na branch **`main`** e pasta **`/ (root)`**. Os caminhos relativos de CSS, scripts e imagens permitem servir a aplicação no endereço do repositório, sem build. Atualizações enviadas à branch de publicação passam pelo processo de implantação do Pages.
+
+🔗 **Endereço:** https://jonasnunees.github.io/calculo-plano-de-saude/
+
+## 🧭 Escopo
+
+A ferramenta estima o primeiro boleto conforme as regras documentadas. Não inclui taxas adicionais, emissão de boletos, pagamentos, PDF, impressão dedicada, login ou histórico de simulações.
+
+## 👨‍💻 Autor
+
+Desenvolvido por **Jonas Nunes** 💜
+
+[![GitHub](https://img.shields.io/badge/GitHub-jonasnunees-181717?style=for-the-badge&logo=github)](https://github.com/jonasnunees)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Jonas_Nunes-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jonassnunees/)
+
+## ⚖️ Licença e créditos
+
+Código disponível sob a **[licença MIT](LICENSE)** — copyright **2026 Jonas Nunes**.
+
+A marca, o logo e a fonte Amil pertencem aos respectivos titulares; a licença do código não concede direitos sobre esses recursos.
