@@ -21,10 +21,11 @@ O aviso de estimativa permanece visível e não pode ser fechado. O valor defini
 
 `index.html` contém a estrutura e carrega scripts clássicos em ordem: configuração, cálculo, mensagem, alertas, validação, interface, testes e inicialização. Todos usam somente o namespace global `window.CalcAmil`, sem módulos ES, permitindo abrir o arquivo localmente.
 
-Em `css/style.css`, substitua a paleta provisória indicada no `:root`. Ali estão cores, fonte, espaçamentos e raios. A fonte usa Arial e alternativas do sistema, sem baixar fontes externas.
+A identidade visual usa o logo e a fonte Amil Typeface Regular obtidos no [portal institucional da Amil](https://institucional.amil.com.br/) em 09/12/2026. Os arquivos ficam em `assets/logo-amil.png` e `assets/fonts/AmilTypeface-Regular_WebOnly.woff2`, servidos localmente para funcionar também sem internet. Pesos em negrito são sintetizados pelo navegador a partir da fonte regular.
 
-Adicione sua cópia autorizada do logo em **`assets/logo-amil.png`**, criando a pasta `assets`. O arquivo de imagem não foi gerado. Enquanto não existir, o título estilizado “amil” aparece no lugar, pelo tratamento de `onerror`.
+As cores observadas no portal são `#461BFF` (botões e links), `#0F0D59` (azul escuro), `#424242` (texto) e `#4A4F4F` (texto secundário). Fundos suaves, bordas e cores de estado são adaptações para a calculadora; não representam um manual oficial de marca. Os tokens continuam centralizados no `:root` de `css/style.css`.
 
+Fontes dos arquivos: https://institucional.amil.com.br/sites/institucional/files/amil.png e https://institucional.amil.com.br/themes/custom/amil_bootstrap/assets/fonts/AmilTypeface-Regular_WebOnly.woff2.
 Em `js/config.js`, ajuste `DIA_INICIO_CICLO`, `DIA_FIM_CICLO`, `BASE_DIAS`, `DIA_VENCIMENTO` e `CASAS_DECIMAIS`. Mantenha início e fim de ciclo consecutivos (ex.: 04 e 03) e datas válidas em todos os meses. A moeda BRL usa duas casas; alterações de precisão também exigem revisar textos e testes. Os textos de WhatsApp ficam em `js/mensagem.js`; validações em `js/validacao.js`; avisos em `js/alertas.js`; comportamento da tela em `js/interface.js`.
 
 ## Testes

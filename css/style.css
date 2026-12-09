@@ -1,15 +1,22 @@
+@font-face {
+  font-family: 'Amil Typeface';
+  src: url('../assets/fonts/AmilTypeface-Regular_WebOnly.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 /* Aparência da calculadora. Substitua os tokens abaixo para adaptar a marca. */
-/* ===== VARIÁVEIS: PALETA PROVISÓRIA, SUBSTITUIR PELOS VALORES OFICIAIS ===== */
+/* Cores de marca observadas no portal institucional da Amil em 09/12/2026. */
 :root {
-  --primaria: #003c8f;
-  --secundaria: #0068c8;
-  --destaque: #00abc2;
-  --fundo: #f3f6fb;
+  --primaria: #461bff;
+  --secundaria: #0f0d59;
+  --destaque: #461bff;
+  --fundo: #f7f7fa;
   --superficie: #fff;
-  --texto: #142c48;
-  --suave: #53657a;
-  --borda: #cdd8e6;
-  --fundo-azul: #eaf2ff;
+  --texto: #424242;
+  --suave: #4a4f4f;
+  --borda: #dcdce5;
+  --fundo-azul: #f0edff;
   --aviso-fundo: #fff8e7;
   --aviso-texto: #725014;
   --erro: #aa2436;
@@ -17,7 +24,7 @@
   --sucesso: #116348;
   --sucesso-fundo: #eaf9f1;
   --sombra: 0 12px 40px #193a6010;
-  --fonte: Arial, Helvetica, sans-serif;
+  --fonte: "Amil Typeface", Arial, Helvetica, sans-serif;
   --pequeno: 0.75rem;
   --espaco-1: 0.5rem;
   --espaco-2: 1rem;
