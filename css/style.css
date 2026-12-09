@@ -194,10 +194,39 @@ main {
   color: var(--texto);
 }
 footer {
+  max-width: 1060px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-2);
   text-align: center;
   color: var(--suave);
   font-size: 0.8rem;
   padding: var(--espaco-3) var(--espaco-3) var(--espaco-5);
+}
+.rodape-texto {
+  margin: 0;
+}
+.redes-sociais {
+  display: flex;
+  gap: var(--espaco-1);
+  flex-shrink: 0;
+}
+.redes-sociais a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  color: var(--primaria);
+  background: var(--superficie);
+  transition: background var(--duracao), color var(--duracao);
+}
+.redes-sociais a:hover {
+  background: var(--primaria);
+  color: var(--superficie);
 }
 /* ===== FORMULÁRIO ===== */
 label {
@@ -438,6 +467,11 @@ pre {
 }
 /* ===== RESPONSIVO E MOVIMENTO ===== */
 @media (min-width: 720px) {
+  footer {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
   .campos {
     grid-template-columns: 1.3fr 1fr 1fr;
   }
