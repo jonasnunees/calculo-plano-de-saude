@@ -179,6 +179,26 @@
         return r.proporcional;
       });
     });
+    [
+      ["Amil: entrada após emissão", "2026-12-01", 4, 3, "2026-11-19", 3, 2, 63000],
+      ["Amil: entrada antes da emissão", "2026-11-18", 4, 3, "2026-11-19", 16, 1, 46000],
+      ["Amil: entrada no dia da emissão", "2026-11-19", 4, 3, "2026-11-19", 15, 1, 45000],
+      ["Amil: entrada após emissão no mesmo mês", "2026-11-20", 4, 3, "2026-11-19", 14, 2, 74000],
+      ["Amil: entrada no ciclo já emitido", "2026-12-08", 4, 3, "2026-11-19", 27, 1, 57000],
+      ["Bradesco FORHEALTH: pré-pago", "2026-12-01", 11, 10, "2026-11-17", 10, 2, 70000],
+      ["Bradesco MEDICTRAINING: pré-pago", "2026-11-25", 29, 28, "2026-11-24", 4, 2, 64000],
+      ["Emissão alterada: entrada ainda incluída", "2026-11-20", 4, 3, "2026-11-21", 14, 1, 44000],
+      ["Virada do ano", "2027-01-01", 4, 3, "2026-12-19", 3, 2, 63000],
+    ].forEach(([nome, inicio, diaInicio, fim, emissao, dias, quantidade, total]) => {
+      conferir(nome, [dias, quantidade, total], () => {
+        const item = c.calcularBeneficiario(pessoa(inicio, 30000), { inicio: diaInicio, fim, emissao });
+        return [item.dias, item.quantidadeMensalidades, item.total];
+      });
+    });
+    conferir("Emissão inválida rejeitada", true, () => {
+      try { c.calcularBeneficiario(pessoa("2026-12-01"), { inicio: 4, fim: 3, emissao: "2026-02-30" }); return false; }
+      catch (_) { return true; }
+    });
     console.table(resultados);
     return resultados;
   }

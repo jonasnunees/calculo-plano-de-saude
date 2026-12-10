@@ -7,6 +7,7 @@
     empresa: "FORHEALTH MG",
     inicio: 4,
     fim: 3,
+    diaEmissao: 19,
     baseDias: A.config.BASE_DIAS,
     calcular(beneficiarios, regras) {
       return A.calculo.calcularBoleto(beneficiarios, regras, this.baseDias);

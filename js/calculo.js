@@ -112,7 +112,31 @@
       new Date(ciclo.fim.getFullYear(), ciclo.fim.getMonth(), ciclo.fim.getDate() + 1),
       corte,
     );
+    const ciclosCheios = [cicloCheio];
+    if (corte && corte.emissao !== undefined) {
+      const emissao = lerData(corte.emissao);
+      if (!emissao) throw new Error("Informe uma data de emissão válida.");
+      const cicloNaEmissao = descobrirCicloDaData(emissao, corte);
+      const cicloEmitido = descobrirCicloDaData(new Date(
+        cicloNaEmissao.fim.getFullYear(), cicloNaEmissao.fim.getMonth(), cicloNaEmissao.fim.getDate() + 1,
+      ), corte);
+      // O ciclo emitido já está fechado para novas inclusões após a emissão.
+      const alvo = inicio > emissao
+        ? descobrirCicloDaData(new Date(cicloEmitido.fim.getFullYear(), cicloEmitido.fim.getMonth(), cicloEmitido.fim.getDate() + 1), corte)
+        : cicloEmitido;
+      while (ciclosCheios[ciclosCheios.length - 1].inicio < alvo.inicio) {
+        const anterior = ciclosCheios[ciclosCheios.length - 1];
+        ciclosCheios.push(descobrirCicloDaData(new Date(
+          anterior.fim.getFullYear(), anterior.fim.getMonth(), anterior.fim.getDate() + 1,
+        ), corte));
+      }
+    }
+    const total = proporcional + mensalidade * ciclosCheios.length;
+    if (!Number.isSafeInteger(total)) throw new Error("O total ultrapassa o limite de precisão.");
     return {
+      ciclosCheios,
+      quantidadeMensalidades: ciclosCheios.length,
+      emissao: corte && corte.emissao ? lerData(corte.emissao) : null,
       baseDias,
       nome: dados.nome.trim(),
       mensalidade,
@@ -123,7 +147,7 @@
       limitado: numerador > BigInt(mensalidade) * base,
       cicloInteiro,
       cicloCheio,
-      total: proporcional + mensalidade,
+      total,
     };
   }
   // Soma os valores já arredondados; nunca recalcula o proporcional sobre a soma.

@@ -36,7 +36,7 @@ Seleção de operadora e estimativa do primeiro boleto de planos de saúde, com 
 
 ## 🎯 Sobre o projeto
 
-O primeiro boleto pode reunir um período proporcional de utilização do plano e uma mensalidade cheia do ciclo seguinte. A calculadora torna essa composição visível: apresenta os dias considerados, os períodos, os valores individuais e o total estimado.
+O primeiro boleto pode reunir um período proporcional de utilização do plano e mensalidades cheias conforme a emissão pré-paga. A calculadora torna essa composição visível: apresenta os dias considerados, os períodos, os valores individuais e o total estimado.
 
 Pensada para o atendimento de uma corretora, permite simular titular e dependentes em uma única tela e transformar o resultado em uma explicação para o cliente. O acesso é pelo navegador, em computadores e celulares.
 
@@ -114,7 +114,7 @@ Os botões permitem escolher **FORHEALTH MG** ou **MEDICTRAINING**. Os dias de c
 | ➗ Base | Mensalidade ÷ **30 dias** × dias proporcionais. |
 | 🛑 Limite | O proporcional não ultrapassa uma mensalidade. |
 | 🗓️ Início no primeiro dia do ciclo | Uma mensalidade inteira, inclusive em fevereiro. A memória exibe os dias civis do ciclo. |
-| ➕ Ciclo seguinte | Soma exatamente **uma mensalidade cheia** do ciclo imediatamente seguinte. |
+| ➕ Ciclo seguinte | Soma as mensalidades completas até o ciclo da primeira emissão disponível para a inclusão. A emissão informada antecipa o próximo ciclo de corte; entradas após a emissão ficam para o boleto seguinte. |
 | 💰 Arredondamento | Por beneficiário, em centavos, com meio centavo para cima. A diária não é arredondada antes da multiplicação. |
 | ⏰ Vencimento | Primeiro dia **01 estritamente posterior** ao início. Começando no dia 01, vence no dia 01 do mês seguinte. |
 | 👥 Vencimentos distintos | Exibidos individualmente; o total representa o agregado dos boletos. |
@@ -328,3 +328,11 @@ As páginas carregam `reset.css`, `global.css`, os estilos da página e, por úl
 Ao atualizar a estrutura das calculadoras, edite `templates/calculadora.html` e execute `node scripts/build.cjs` para gerar `amil.html` e `bradesco.html`.
 
 As medidas compartilhadas de conteúdo, tipografia, espaçamento e foco ficam em `global.css`. As variáveis da calculadora relacionam tamanho, afastamento e camadas dos componentes flutuantes; medidas exclusivas permanecem junto ao componente. Os breakpoints estão documentados em `responsive.css`. Em JavaScript, a configuração centraliza a base padrão, os limites dos avisos e a rolagem para exibir o botão de topo; os dias de corte pertencem aos contratos.
+
+### Emissão pré-paga
+
+Informe a data completa da emissão efetiva, que pode variar a cada mês. Os dias habituais são 19 (Amil/FORHEALTH MG), 17 (Bradesco/FORHEALTH MG) e 24 (Bradesco/MEDICTRAINING), apresentados apenas como referência. O preenchimento e a alteração são independentes por contrato.
+
+Exemplo: emissão Amil em 19/11/2026 e entrada em 01/12/2026 resultam em proporcional de 01/12 a 03/12, mais os ciclos de 04/12 a 03/01 e 04/01 a 03/02. Com mensalidade de R$ 300,00, o total é R$ 630,00. A data de vencimento do cliente não altera essa composição.
+
+A comparação considera a data civil: entradas no próprio dia da emissão são tratadas como incluídas nessa emissão. O cálculo não considera horários ou processamento de inclusões pela operadora.

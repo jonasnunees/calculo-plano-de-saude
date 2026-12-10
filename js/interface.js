@@ -156,20 +156,11 @@
       textos.push(
         "Início no primeiro dia do ciclo: o proporcional equivale à mensalidade cheia, inclusive nos ciclos com menos de " + item.baseDias + " dias.",
       );
-    textos.push(
-      "Uma mensalidade cheia incluída: ciclo " +
-        A.mensagem.periodo(item.cicloCheio) +
-        ", no valor de " +
-        moeda(item.mensalidade) +
-        ".",
-      "Total: " +
-        moeda(item.proporcional) +
-        " + " +
-        moeda(item.mensalidade) +
-        " = " +
-        moeda(item.total) +
-        ".",
-    );
+    if (item.emissao) textos.push("Emissão informada: " + dataBr(item.emissao) + ". Modalidade pré-paga.");
+    item.ciclosCheios.forEach((ciclo) => textos.push(
+      "Mensalidade cheia: " + A.mensagem.periodo(ciclo) + ", no valor de " + moeda(item.mensalidade) + ".",
+    ));
+    textos.push("Total: " + moeda(item.proporcional) + " + " + item.quantidadeMensalidades + " × " + moeda(item.mensalidade) + " = " + moeda(item.total) + ".");
     textos.forEach((texto) => bloco.append(elemento("p", texto)));
     buscar("memoria").append(bloco);
   }
@@ -187,7 +178,7 @@
         dataBr(item.inicio),
         String(item.dias),
         moeda(item.proporcional),
-        "1 × " + moeda(item.mensalidade),
+        item.quantidadeMensalidades + " × " + moeda(item.mensalidade),
         moeda(item.total),
       ].forEach((texto, indice) => {
         const celula = elemento(indice === 0 ? "th" : "td", texto);
@@ -270,20 +261,26 @@
         ? "Ciclo " + inicio.padStart(2, "0") + " → " + fim.padStart(2, "0")
         : "Ciclo conforme o contrato";
     }
-    const camposContrato = ["corte-inicio", "corte-fim"];
+    const camposContrato = ["corte-inicio", "corte-fim", "emissao"];
     let contratoSelecionado = document.querySelector('input[name="contrato"]:checked').value;
     function carregarContrato() {
       const contrato = contratoAtual();
       buscar("regra-base").textContent = "Base de " + contrato.baseDias + " dias";
-      const valores = datasPorContrato[contrato.id] || [contrato.inicio, contrato.fim];
+      const valores = datasPorContrato[contrato.id] || [contrato.inicio, contrato.fim, ""];
       camposContrato.forEach((id, i) => {
         buscar(id).value = valores[i] ?? "";
         buscar(id).removeAttribute("aria-invalid");
       });
       buscar("contrato-atual").textContent = contrato.operadora + " — " + contrato.empresa;
+      buscar("emissao-ajuda").textContent = "Informe a data efetiva de emissão do boleto já gerado (dia habitual: " + contrato.diaEmissao + "). Ele antecipa o próximo ciclo de corte. Entradas após a emissão serão incluídas no boleto seguinte.";
+      buscar("emissao-erro").textContent = "";
       atualizarCorte();
     }
-    camposContrato.forEach((id) => buscar(id).addEventListener("input", atualizarCorte));
+    camposContrato.forEach((id) => buscar(id).addEventListener("input", () => {
+      buscar("emissao").removeAttribute("aria-invalid");
+      buscar("emissao-erro").textContent = "";
+      atualizarCorte();
+    }));
     document.querySelectorAll('input[name="contrato"]').forEach((radio) => {
       radio.addEventListener("change", () => {
         datasPorContrato[contratoSelecionado] = camposContrato.map((id) => buscar(id).value);
@@ -309,6 +306,12 @@
         buscar("corte-inicio").focus();
         return;
       }
+      const emissao = buscar("emissao");
+      const emissaoValida = Boolean(A.calculo.lerData(emissao.value));
+      emissao.setAttribute("aria-invalid", String(!emissaoValida));
+      buscar("emissao-erro").textContent = emissaoValida ? "" : "Informe a data efetiva de emissão do boleto.";
+      if (!emissaoValida) { emissao.focus(); return; }
+      corte.emissao = emissao.value;
       const dados = lerFormulario();
       if (!dados) return;
       try {

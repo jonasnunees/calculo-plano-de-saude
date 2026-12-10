@@ -21,11 +21,10 @@
         item.dias +
         " dias), de *" +
         moeda(item.proporcional) +
-        "*, mais exatamente uma mensalidade cheia do ciclo " +
-        periodo(item.cicloCheio) +
-        ", de *" +
-        moeda(item.mensalidade) +
-        "*. O total estimado para esse beneficiário é *" +
+        "*, mais " + item.quantidadeMensalidades + (item.quantidadeMensalidades === 1 ? " mensalidade cheia, de *" : " mensalidades cheias, de *") +
+        moeda(item.mensalidade) + "* cada, para os ciclos " +
+        item.ciclosCheios.map(periodo).join("; ") +
+        ". O total estimado para esse beneficiário é *" +
         moeda(item.total) +
         "*." +
         (item.limitado

@@ -33,7 +33,7 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
         <p class="sobretitulo">CLAREZA NO PRIMEIRO BOLETO</p>
         <h1>Seu primeiro boleto Bradesco Saúde,<br />explicado em detalhes.</h1>
         <p>
-          Calcule o proporcional e a próxima mensalidade. Depois, copie uma
+          Calcule o proporcional e as mensalidades conforme a emissão pré-paga. Depois, copie uma
           explicação pronta para compartilhar com o cliente.
         </p>
         <div class="regras">
@@ -54,7 +54,7 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
           <span class="numero">01</span>
           <div>
             <h2>Dados dos beneficiários</h2>
-            <p>Informe os valores individuais do plano. Todos os campos de beneficiários e dias de corte são obrigatórios.</p>
+            <p>Informe os valores individuais do plano. Todos os campos de beneficiários, dias de corte e data de emissão são obrigatórios.</p>
           </div>
         </div>
         <fieldset class="selecao-empresa">
@@ -77,7 +77,13 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
         </div>
         <p id="corte-ajuda">Informe os dias de corte previstos no contrato. O fim deve ser o dia anterior ao início (ou 31 para início no dia 1).</p>
         <span id="corte-erro" class="erro-campo" role="status"></span>
-        <div id="beneficiarios"></div>
+        <div class="campo">
+            <label for="emissao">Data de emissão do boleto do contrato</label>
+            <input id="emissao" name="emissao" type="date" required aria-describedby="emissao-ajuda emissao-erro" />
+            <p id="emissao-ajuda">Informe a emissão efetiva do boleto já gerado. Ele antecipa o próximo ciclo de corte. Entradas após essa data serão incluídas na emissão seguinte.</p>
+            <span id="emissao-erro" class="erro-campo" role="status"></span>
+          </div>
+          <div id="beneficiarios"></div>
         <button type="button" id="adicionar" class="botao-secundario">
           + Adicionar novo beneficiário
         </button>
@@ -109,7 +115,7 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
         <div class="resumo">
           <span id="rotulo-total">Total estimado do boleto</span
           ><strong id="total"></strong
-          ><small>Proporcional + uma mensalidade cheia por beneficiário</small>
+          ><small>Proporcional + mensalidades cheias conforme a emissão</small>
         </div>
         <div
           class="tabela-rolagem"

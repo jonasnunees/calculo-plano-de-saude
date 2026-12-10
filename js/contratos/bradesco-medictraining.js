@@ -7,6 +7,7 @@
     empresa: "MEDICTRAINING",
     inicio: 29,
     fim: 28,
+    diaEmissao: 24,
     baseDias: A.config.BASE_DIAS,
     calcular(beneficiarios, regras) {
       return A.calculo.calcularBoleto(beneficiarios, regras, this.baseDias);
