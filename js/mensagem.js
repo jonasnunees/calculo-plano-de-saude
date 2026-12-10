@@ -55,4 +55,4 @@
     );
   }
   A.mensagem = { montarMensagem, periodo };
-})(window.CalcAmil);
+})(window.CalcPlanos);

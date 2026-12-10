@@ -1,0 +1,191 @@
+<!doctype html>
+<!-- Scripts clássicos: config cria o namespace; cálculo fornece datas e valores;
+mensagem, alertas e validação usam essa base; interface conecta a tela; testes e main
+vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servidor. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora de Boleto Bradesco Saúde (estimativa)</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="pagina-bradesco" data-operadora="bradesco">
+    <header class="cabecalho">
+      <div class="marca">
+        <img
+          id="logo"
+          src="assets/logo-bradesco-saude.svg"
+          alt="Bradesco Saúde"
+          onerror="
+            this.hidden = true;
+            document.getElementById('marca-texto').hidden = false;
+          "
+        /><span id="marca-texto" hidden>Bradesco Saúde</span>
+      </div>
+      <span class="selo">FERRAMENTA DA CORRETORA</span>
+    </header>
+    <main>
+      <a class="voltar-planos" href="index.html">← Escolher outro plano</a>
+      <section class="introducao">
+        <p class="sobretitulo">CLAREZA NO PRIMEIRO BOLETO</p>
+        <h1>Seu primeiro boleto,<br />explicado em detalhes.</h1>
+        <p>
+          Calcule o proporcional e a próxima mensalidade. Depois, copie uma
+          explicação pronta para compartilhar com o cliente.
+        </p>
+        <div class="regras">
+          <span id="regra-ciclo">Ciclo conforme o contrato</span><span>Base de 30 dias</span
+          ><span>Vencimento dia 01</span>
+        </div>
+      </section>
+      <aside class="aviso-estimativa">
+        <strong>Estimativa de valores</strong>
+        <p id="aviso-texto"></p>
+      </aside>
+      <form id="formulario" novalidate class="cartao">
+        <div class="titulo-secao">
+          <span class="numero">01</span>
+          <div>
+            <h2>Dados dos beneficiários</h2>
+            <p>Informe os valores individuais do plano.</p>
+          </div>
+        </div>
+        <div class="campos cortes">
+          <div class="campo">
+            <label for="corte-inicio">Dia de corte de início do boleto</label>
+            <input id="corte-inicio" type="number" min="1" max="31" step="1" placeholder="Ex.: 4" required aria-describedby="corte-ajuda corte-erro" />
+          </div>
+          <div class="campo">
+            <label for="corte-fim">Dia de corte de fim do boleto</label>
+            <input id="corte-fim" type="number" min="1" max="31" step="1" placeholder="Ex.: 3" required aria-describedby="corte-ajuda corte-erro" />
+          </div>
+        </div>
+        <p id="corte-ajuda">Informe os dias de corte previstos no contrato. O fim deve ser o dia anterior ao início (ou 31 para início no dia 1).</p>
+        <span id="corte-erro" class="erro-campo" role="status"></span>
+        <div id="beneficiarios"></div>
+        <button type="button" id="adicionar" class="botao-secundario">
+          + Adicionar novo beneficiário
+        </button>
+        <div class="acoes">
+          <button type="submit" class="botao-primario">
+            Calcular estimativa →</button
+          ><button type="button" id="limpar" class="botao-texto">
+            Limpar tudo
+          </button>
+        </div>
+        <p class="privacidade">
+          Seus dados ficam apenas nesta página. Nada é enviado a um servidor.
+        </p>
+      </form>
+      <section
+        id="resultado"
+        class="cartao"
+        hidden
+        aria-labelledby="titulo-resultado"
+      >
+        <div class="titulo-secao">
+          <span class="numero">02</span>
+          <div>
+            <h2 id="titulo-resultado" tabindex="-1">Resultado da estimativa</h2>
+            <p id="vencimentos"></p>
+          </div>
+        </div>
+        <div class="resumo">
+          <span id="rotulo-total">Total estimado do boleto</span
+          ><strong id="total"></strong
+          ><small>Proporcional + uma mensalidade cheia por beneficiário</small>
+        </div>
+        <div
+          class="tabela-rolagem"
+          tabindex="0"
+          role="region"
+          aria-label="Resultados por beneficiário"
+        >
+          <table>
+            <caption>
+              Valores estimados por beneficiário
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Beneficiário</th>
+                <th scope="col">Mensalidade</th>
+                <th scope="col">Início</th>
+                <th scope="col">Dias proporcionais</th>
+                <th scope="col">Valor proporcional</th>
+                <th scope="col">Mensalidades cheias</th>
+                <th scope="col">Total estimado</th>
+              </tr>
+            </thead>
+            <tbody id="linhas-resultado"></tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="6">Total estimado</th>
+                <td id="total-tabela"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <h3>Como chegamos a esse valor</h3>
+        <div id="memoria"></div>
+      </section>
+      <section id="compartilhar" class="cartao" hidden>
+        <div class="titulo-secao">
+          <span class="numero">03</span>
+          <div>
+            <h2>Uma explicação para o cliente</h2>
+            <p>Mensagem pronta para copiar e colar no WhatsApp.</p>
+          </div>
+        </div>
+        <label for="mensagem">Mensagem sugerida</label
+        ><textarea id="mensagem" rows="12" readonly></textarea
+        ><button id="copiar" type="button" class="botao-primario">
+          Copiar mensagem</button
+        ><span id="copia-status" role="status"></span>
+      </section>
+      <section id="painel-testes" class="cartao" hidden>
+        <h2>Testes da lógica</h2>
+        <pre id="relatorio-testes"></pre>
+      </section>
+    </main>
+    <footer>
+      <p class="rodape-texto">
+      Calculadora de Boleto Bradesco Saúde (estimativa) · Ferramenta interna da
+      corretora.<br />Não é um documento oficial da operadora. O valor oficial é
+      o do boleto emitido pela Bradesco Saúde.
+      </p>
+      <nav class="redes-sociais" aria-label="Redes sociais do desenvolvedor">
+        <a href="https://github.com/jonasnunees" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Jonas (abre em nova aba)" title="GitHub de Jonas">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.63 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/jonassnunees/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Jonas (abre em nova aba)" title="LinkedIn de Jonas">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.36-1.52 2.79-1.52 2.98 0 3.58 1.96 3.58 4.51v5.26Z" />
+          </svg>
+        </a>
+      </nav>
+    </footer>
+    <button
+      id="voltar-topo"
+      class="botao-primario voltar-topo"
+      type="button"
+      aria-label="Voltar ao topo"
+      title="Voltar ao topo"
+      hidden
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="m6 12 6-6 6 6M12 6v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <div id="alertas" aria-live="polite" aria-relevant="additions"></div>
+    <script src="js/config.js"></script>
+    <script src="js/calculo.js"></script>
+    <script src="js/mensagem.js"></script>
+    <script src="js/alertas.js"></script>
+    <script src="js/validacao.js"></script>
+    <script src="js/interface.js"></script>
+    <script src="js/testes.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

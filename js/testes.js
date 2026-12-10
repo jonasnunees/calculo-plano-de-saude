@@ -165,8 +165,26 @@
         t.includes(A.config.AVISO)
       );
     });
+    conferir("Corte 10 a 09: múltiplos beneficiários", [21, 21000, 51000, 76500], () => {
+      const r = c.calcularBoleto([
+        pessoa("2026-12-20", 30000), pessoa("2026-12-20", 15000, "Dependente")
+      ], { inicio: 10, fim: 9 });
+      return [r.itens[0].dias, r.itens[0].proporcional, r.itens[0].total, r.total];
+    });
+    conferir("Corte 20 a 19: fevereiro comum", [20, 20000, 50000], () => {
+      const i = c.calcularBeneficiario(pessoa("2027-02-28", 30000), { inicio: 20, fim: 19 });
+      return [i.dias, i.proporcional, i.total];
+    });
+    conferir("Corte 1 a 31: último dia de fevereiro bissexto", [1, 1000], () => {
+      const i = c.calcularBeneficiario(pessoa("2028-02-29", 30000), { inicio: 1, fim: 31 });
+      return [i.dias, i.proporcional];
+    });
+    conferir("Corte inconsistente rejeitado", true, () => {
+      try { c.validarCorte({ inicio: 10, fim: 8 }); return false; }
+      catch (_) { return true; }
+    });
     console.table(resultados);
     return resultados;
   }
   A.testes = { executar };
-})(window.CalcAmil);
+})(window.CalcPlanos);

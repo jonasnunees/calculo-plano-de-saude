@@ -34,4 +34,4 @@
     return aviso;
   }
   A.alertas = { mostrar };
-})(window.CalcAmil);
+})(window.CalcPlanos);

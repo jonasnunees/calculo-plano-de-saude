@@ -36,4 +36,4 @@
     };
   }
   A.validacao = { validarBeneficiario };
-})(window.CalcAmil);
+})(window.CalcPlanos);

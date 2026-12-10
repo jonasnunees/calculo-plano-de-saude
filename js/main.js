@@ -18,4 +18,4 @@
       )
       .join("\n\n");
   }
-})(window.CalcAmil);
+})(window.CalcPlanos);

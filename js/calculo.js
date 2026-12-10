@@ -156,4 +156,4 @@
     calcularBeneficiario,
     calcularBoleto,
   };
-})(window.CalcAmil);
+})(window.CalcPlanos);

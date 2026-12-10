@@ -511,8 +511,8 @@ pre {
 .marca-projeto span { display: block; font-size: .6rem; letter-spacing: .16em; margin-top: .4rem; }
 .planos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
 .plano-card { --cor-plano: #461bff; display: flex; flex-direction: column; align-items: flex-start; padding: 2rem; border: 1px solid var(--borda); border-top: 4px solid var(--cor-plano); border-radius: var(--raio-cartao); background: var(--superficie); box-shadow: var(--sombra); color: var(--texto); text-decoration: none; }
-.plano-amil { transition: transform var(--duracao), box-shadow var(--duracao), border-color var(--duracao); }
-.plano-amil:hover { transform: translateY(-4px); box-shadow: 0 16px 40px #461bff18; border-color: var(--cor-plano); }
+.plano-card { transition: transform var(--duracao), box-shadow var(--duracao), border-color var(--duracao); }
+.plano-card:hover { transform: translateY(-4px); box-shadow: var(--sombra); border-color: var(--cor-plano); }
 .plano-bradesco { --cor-plano: #cc092f; }
 .plano-logo { height: 110px; display: flex; align-items: center; margin-bottom: 1.5rem; }
 .plano-logo img { max-width: 100%; max-height: 110px; object-fit: contain; }
@@ -529,3 +529,14 @@ pre {
   .plano-card { padding: 1.5rem; }
   .pagina-inicial .cabecalho { gap: 1rem; }
 }
+
+/* Bradesco Saúde: cores da marca e tipografia do sistema. */
+.pagina-bradesco {
+  --primaria: #cc092f;
+  --secundaria: #990724;
+  --destaque: #cc092f;
+  --fundo-azul: #fff0f3;
+  --fonte: Arial, Helvetica, sans-serif;
+}
+.pagina-bradesco .marca img { max-width: 160px; max-height: 72px; }
+.pagina-bradesco .marca span { font-size: 1.3rem; font-style: normal; }

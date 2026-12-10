@@ -8,7 +8,7 @@
 
 ### 💜 Seu primeiro boleto, explicado em detalhes.
 
-Seleção de operadora e estimativa do primeiro boleto de planos de saúde, com detalhamento por beneficiário e mensagem pronta para compartilhar com o cliente. **Amil disponível; Bradesco Saúde em breve.**
+Seleção de operadora e estimativa do primeiro boleto de planos de saúde, com detalhamento por beneficiário e mensagem pronta para compartilhar com o cliente. **Calculadoras Amil e Bradesco Saúde disponíveis.**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
@@ -47,9 +47,9 @@ A página inicial apresenta dois cards para identificar a operadora do plano:
 | Operadora | Status | Acesso |
 | --- | --- | --- |
 | Amil | ✅ Calculadora disponível | [Abrir calculadora Amil](https://jonasnunees.github.io/calculo-plano-de-saude/amil.html) |
-| Bradesco Saúde | 🚧 Em breve | Card informativo na página inicial; cálculo ainda não implementado. |
+| Bradesco Saúde | ✅ Calculadora disponível | [Abrir calculadora Bradesco Saúde](https://jonasnunees.github.io/calculo-plano-de-saude/bradesco.html) |
 
-A calculadora Amil permite voltar à seleção de operadora. As regras descritas abaixo correspondem à implementação da Amil; as regras dos contratos Bradesco Saúde ainda serão implementadas.
+As duas calculadoras permitem voltar à seleção de operadora e compartilham as regras de cálculo descritas abaixo. Os dias de corte devem ser preenchidos conforme cada contrato.
 
 ## 📸 Telas da aplicação
 
@@ -88,7 +88,7 @@ Capturas da **calculadora Amil**, com **dados fictícios de demonstração**. No
 ### 🚀 Como usar no site
 
 1. Acesse a **[calculadora online](https://jonasnunees.github.io/calculo-plano-de-saude/)**.
-2. Selecione **Amil** na página inicial. O card Bradesco Saúde está sinalizado como **Em breve**.
+2. Selecione **Amil** ou **Bradesco Saúde** na página inicial.
 3. Informe os dias de corte de início e fim previstos no contrato e preencha nome, mensalidade e início do plano de cada beneficiário. Os exemplos **4** e **3** são placeholders, sem valores pré-preenchidos.
 4. Clique em **Calcular estimativa** e confira o detalhamento.
 5. Use **Copiar mensagem** e cole a explicação no WhatsApp.
@@ -141,7 +141,7 @@ A aplicação não depende de frameworks, bibliotecas externas, gerenciador de p
 
 **Aplicação web estática com arquitetura modular por responsabilidades**, executada inteiramente no cliente. A lógica de negócio fica separada da apresentação; a interface coordena a validação, o cálculo e a exibição.
 
-Os scripts encapsulam suas funções em **IIFEs** e compartilham uma API pelo namespace **`window.CalcAmil`**. O HTML carrega scripts clássicos em ordem explícita, sem módulos ES ou empacotador.
+Os scripts encapsulam suas funções em **IIFEs** e compartilham uma API pelo namespace **`window.CalcPlanos`** (com o alias `window.CalcAmil` para compatibilidade). O HTML carrega scripts clássicos em ordem explícita, sem módulos ES ou empacotador.
 
 ```mermaid
 flowchart TD
@@ -172,6 +172,7 @@ flowchart TD
 | --- | --- |
 | 📄 `index.html` | Página inicial com os cards Amil e Bradesco Saúde. |
 | 🧮 `amil.html` | Calculadora Amil: formulário, resultado e carregamento dos scripts. |
+| 📄 `bradesco.html` | Calculadora Bradesco Saúde, utilizando os mesmos scripts da Amil. |
 | 🎨 `css/style.css` | Identidade visual, componentes, responsividade e foco. |
 | ⚙️ `js/config.js` | Configuração de referência, base, vencimento, precisão e aviso; os cortes da simulação são informados no formulário. |
 | 🧮 `js/calculo.js` | Moeda, datas, ciclos, proporcional, vencimento e totais. |
@@ -182,7 +183,7 @@ flowchart TD
 | 🧪 `js/testes.js` | Cenários automatizados com valores esperados e obtidos. |
 | ▶️ `js/main.js` | Inicialização e ativação opcional do painel de testes. |
 | 🖼️ `assets/logo-amil.png` | Logo Amil. |
-| 🖼️ `assets/logo-bradesco-saude.svg` | Logo Bradesco Saúde no card da página inicial. |
+| 🖼️ `assets/logo-bradesco-saude.svg` | Logo Bradesco Saúde na página inicial e na calculadora. |
 | 🔤 `assets/fonts/AmilTypeface-Regular_WebOnly.woff2` | Fonte da identidade visual. |
 | 📸 `docs/screenshots/` | Capturas desktop e mobile utilizadas neste README. |
 | 🚀 `.nojekyll` | Publicação direta dos arquivos estáticos no Pages. |
@@ -270,3 +271,5 @@ As marcas e os logos Amil e Bradesco Saúde, assim como a fonte Amil, pertencem 
 ### 🏥 Recurso visual Bradesco Saúde
 
 O arquivo `assets/logo-bradesco-saude.svg` foi extraído do SVG exibido no cabeçalho do [portal oficial Bradesco Saúde](https://www.bradescoseguros.com.br/clientes/produtos/plano-saude), consultado em 09/12/2026. A marca pertence ao respectivo titular e não é abrangida pela licença do código.
+
+A calculadora Bradesco Saúde usa o logo já incluído no projeto, destaques em `#CC092F` e fonte Arial. Os mesmos testes podem ser executados em `bradesco.html?testes=1`.

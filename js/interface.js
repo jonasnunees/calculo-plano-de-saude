@@ -317,4 +317,4 @@
     buscar("copiar").addEventListener("click", copiarMensagem);
   }
   A.interface = { iniciar };
-})(window.CalcAmil);
+})(window.CalcPlanos);
