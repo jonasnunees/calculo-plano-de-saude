@@ -53,7 +53,7 @@ As duas calculadoras permitem voltar à seleção de operadora e compartilham as
 
 ## 📸 Telas da aplicação
 
-Capturas da **calculadora Amil**, com **dados fictícios de demonstração**. No celular, a tabela preserva suas colunas com rolagem horizontal.
+Capturas das **calculadoras Amil e Bradesco Saúde**, com seleção da empresa do contrato, dias de corte e **dados fictícios de demonstração**. No celular, a tabela preserva suas colunas com rolagem horizontal.
 
 ### 🖥️ Desktop — formulário
 
@@ -68,6 +68,16 @@ Capturas da **calculadora Amil**, com **dados fictícios de demonstração**. No
 <p align="center">
   <img src="docs/screenshots/mobile-formulario.png" alt="Formulário em tela de celular" width="320" />
   <img src="docs/screenshots/mobile-resultado.png" alt="Resultado em tela de celular" width="320" />
+</p>
+
+### 🏢 Bradesco Saúde - seleção da empresa e corte
+
+Os botões permitem escolher **FORHEALTH MG** ou **MEDICTRAINING**. Os dias de corte são preenchidos conforme o contrato selecionado e continuam editáveis.
+
+![Formulário Bradesco no desktop com botões de empresa e dias de corte](docs/screenshots/desktop-formulario-bradesco.png)
+
+<p align="center">
+  <img src="docs/screenshots/mobile-formulario-bradesco.png" alt="Formulário Bradesco no celular com seleção da empresa e dias de corte" width="320" />
 </p>
 
 ## ✨ Funcionalidades
@@ -89,7 +99,7 @@ Capturas da **calculadora Amil**, com **dados fictícios de demonstração**. No
 
 1. Acesse a **[calculadora online](https://jonasnunees.github.io/calculo-plano-de-saude/)**.
 2. Selecione **Amil** ou **Bradesco Saúde** na página inicial.
-3. Informe os dias de corte de início e fim previstos no contrato e preencha nome, mensalidade e início do plano de cada beneficiário. Os exemplos **4** e **3** são placeholders, sem valores pré-preenchidos.
+3. Selecione a **empresa do contrato**, confira os dias de corte de início e fim preenchidos automaticamente (editáveis) e informe nome, mensalidade e início do plano de cada beneficiário.
 4. Clique em **Calcular estimativa** e confira o detalhamento.
 5. Use **Copiar mensagem** e cole a explicação no WhatsApp.
 
