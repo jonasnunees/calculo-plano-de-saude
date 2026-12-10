@@ -1,0 +1,122 @@
+/* Estilos exclusivos da seleção de operadoras. */
+
+.pagina-inicial {
+  --fonte: "Bradesco Sans", Arial, Helvetica, sans-serif;
+  --primaria: #303b60;
+  --secundaria: #1a2340;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pagina-inicial main {
+  width: 100%;
+  flex: 1;
+}
+
+.pagina-inicial .cabecalho, .pagina-inicial footer {
+  width: 100%;
+}
+
+.marca-projeto {
+  color: var(--secundaria);
+  text-decoration: none;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.marca-projeto span {
+  display: block;
+  font-size: .6rem;
+  letter-spacing: .16em;
+  margin-top: .4rem;
+}
+
+.planos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.plano-card {
+  --cor-plano: #461bff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem;
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--cor-plano);
+  border-radius: var(--raio-cartao);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  color: var(--texto);
+  text-decoration: none;
+  transition: transform var(--duracao), box-shadow var(--duracao), border-color var(--duracao);
+}
+
+.plano-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra);
+  border-color: var(--cor-plano);
+}
+
+.plano-bradesco {
+  --cor-plano: #cc092f;
+}
+
+.plano-logo {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.plano-logo img {
+  max-width: 100%;
+  max-height: 110px;
+  object-fit: contain;
+}
+
+.plano-status {
+  background: #f0edff;
+  color: #461bff;
+  padding: .25rem .65rem;
+  border-radius: 2rem;
+  font-size: .75rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.plano-bradesco .plano-status {
+  background: #fff0f3;
+  color: #a30728;
+}
+
+.plano-card h2 {
+  color: var(--secundaria);
+}
+
+.plano-card p {
+  font-size: .95rem;
+  margin-bottom: 2rem;
+}
+
+.plano-acao {
+  margin-top: auto;
+  width: 100%;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borda);
+  color: var(--cor-plano);
+  font-size: .9rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.nota-planos {
+  font-size: .85rem;
+  margin-top: 1.5rem;
+}

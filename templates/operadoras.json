@@ -2,7 +2,7 @@
   "amil": {
     "PAGINA": "amil",
     "OPERADORA": "Amil",
-    "BODY": "",
+    "BODY": " class=\"pagina-amil\"",
     "EMPRESAS": "            <label class=\"opcao-empresa\"><input type=\"radio\" name=\"contrato\" value=\"amil-forhealth-mg\" checked /><span class=\"botao-empresa\">FORHEALTH MG</span></label>\n",
     "CONTRATOS": "    <script src=\"js/contratos/amil-forhealth-mg.js\"></script>\n",
     "IMAGEM": "desktop-formulario.png",

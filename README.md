@@ -183,7 +183,13 @@ flowchart TD
 | 📄 `index.html` | Página inicial com os cards Amil e Bradesco Saúde. |
 | 🧮 `amil.html` | Calculadora Amil: formulário, resultado e carregamento dos scripts. |
 | 📄 `bradesco.html` | Calculadora Bradesco Saúde, utilizando os mesmos scripts da Amil. |
-| 🎨 `css/style.css` | Identidade visual, componentes, responsividade e foco. |
+| `css/reset.css` | Normalizações essenciais, sem estilos de identidade visual. |
+| `css/global.css` | Fontes compartilhadas, variáveis, base e estrutura comum das páginas. |
+| `css/calculadora.css` | Componentes compartilhados pelas calculadoras Amil e Bradesco. |
+| `css/inicio.css` | Estilos exclusivos da seleção de operadoras. |
+| `css/amil.css` | Fonte e identidade visual da Amil. |
+| `css/bradesco.css` | Identidade visual e ajustes exclusivos do Bradesco. |
+| `css/responsive.css` | Breakpoints existentes e preferência por movimento reduzido. Carregar por último. |
 | ⚙️ `js/config.js` | Configuração de referência, base, vencimento, precisão e aviso; os cortes da simulação são informados no formulário. |
 | 🧮 `js/calculo.js` | Moeda, datas, ciclos, proporcional, vencimento e totais. |
 | 💬 `js/mensagem.js` | Períodos e composição da mensagem para o cliente. |
@@ -212,7 +218,7 @@ O logo e a fonte **Amil Typeface Regular** foram obtidos no [portal instituciona
 | 🔖 `#4A4F4F` | Texto secundário. |
 | 🤍 `#F7F7FA` | Fundo da calculadora. |
 
-Os tokens ficam em `:root` no CSS. Fundos suaves, bordas, cartões e cores de estado são adaptações para esta ferramenta e não constituem um manual oficial de marca.
+Os tokens compartilhados ficam em `:root` no `global.css`; as identidades das operadoras ficam em `amil.css` e `bradesco.css`. Fundos suaves, bordas, cartões e cores de estado são adaptações para esta ferramenta e não constituem um manual oficial de marca.
 
 <details>
 <summary>🔗 Origem dos recursos visuais</summary>
@@ -314,3 +320,9 @@ A tela e a mensagem não solicitam nem estimam a data de vencimento.
 As calculadoras são geradas a partir de `templates/calculadora.html`, com os textos e contratos de cada operadora em `templates/operadoras.json`. Após editar essas fontes, execute `node scripts/build.cjs` e versione também `amil.html` e `bradesco.html`. O GitHub Pages continua servindo arquivos estáticos, sem dependências ou execução de build no navegador.
 
 Os dados preenchidos são processados no navegador. A política CSP restringe recursos à própria origem e bloqueia conexões e submissões de formulário. Proteção contra enquadramento exige o cabeçalho HTTP `Content-Security-Policy: frame-ancestors 'none'`, a ser configurado em uma hospedagem que permita cabeçalhos personalizados; essa diretiva não funciona via meta tag.
+
+### Organização dos estilos
+
+As páginas carregam `reset.css`, `global.css`, os estilos da página e, por último, `responsive.css`, por links diretos, sem `@import`. As calculadoras compartilham `calculadora.css` e carregam somente o tema da sua operadora. A página inicial usa `inicio.css`. As fontes Bradesco Sans ficam declaradas em `global.css`, pois atendem à página inicial e ao Bradesco; a fonte Amil fica em `amil.css`.
+
+Ao atualizar a estrutura das calculadoras, edite `templates/calculadora.html` e execute `node scripts/build.cjs` para gerar `amil.html` e `bradesco.html`.

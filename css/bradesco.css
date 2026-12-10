@@ -1,0 +1,18 @@
+/* Identidade visual e ajustes exclusivos do Bradesco. */
+
+.pagina-bradesco {
+  --primaria: #cc092f;
+  --secundaria: #990724;
+  --destaque: #cc092f;
+  --fundo-azul: #fff0f3;
+  --fonte: "Bradesco Sans", Arial, Helvetica, sans-serif;
+}
+
+.cabecalho[data-marca="bradesco"] .marca img {
+  width: 160px;
+}
+
+.cabecalho[data-marca="bradesco"] .marca span {
+  font-size: 1.3rem;
+  font-style: normal;
+}

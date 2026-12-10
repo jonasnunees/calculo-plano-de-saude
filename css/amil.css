@@ -1,0 +1,17 @@
+/* Fonte e identidade visual da Amil. */
+
+@font-face {
+  font-family: 'Amil Typeface';
+  src: url('../assets/fonts/AmilTypeface-Regular_WebOnly.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.pagina-amil {
+  --primaria: #461bff;
+  --secundaria: #0f0d59;
+  --destaque: #461bff;
+  --fundo-azul: #f0edff;
+  --fonte: "Amil Typeface", Arial, Helvetica, sans-serif;
+}

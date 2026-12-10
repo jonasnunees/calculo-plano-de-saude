@@ -1,0 +1,45 @@
+/* Breakpoints existentes e preferência por movimento reduzido. Carregar por último. */
+
+@media (min-width: 720px) {
+  footer {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .campos {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+  .cartao {
+    padding: var(--espaco-4);
+  }
+  .beneficiario {
+    padding: var(--espaco-3);
+  }
+}
+
+
+
+@media (min-width: 700px) {
+  .campos.cortes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .planos {
+    grid-template-columns: 1fr;
+  }
+  .plano-card {
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

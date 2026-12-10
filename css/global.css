@@ -1,0 +1,225 @@
+/* Fontes compartilhadas, variáveis, base e estrutura comum das páginas. */
+
+@font-face {
+  font-family: 'Bradesco Sans';
+  src: url('../assets/fonts/BradescoSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bradesco Sans';
+  src: url('../assets/fonts/BradescoSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bradesco Sans';
+  src: url('../assets/fonts/BradescoSans-XBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --primaria: #303b60;
+  --secundaria: #1a2340;
+  --destaque: #461bff;
+  --fundo-azul: #f0edff;
+  --fonte: "Bradesco Sans", Arial, Helvetica, sans-serif;
+  --fundo: #f7f7fa;
+  --superficie: #fff;
+  --texto: #424242;
+  --suave: #4a4f4f;
+  --borda: #dcdce5;
+  --aviso-fundo: #fff8e7;
+  --aviso-texto: #725014;
+  --erro: #aa2436;
+  --erro-fundo: #fff0f1;
+  --sucesso: #116348;
+  --sucesso-fundo: #eaf9f1;
+  --sombra: 0 12px 40px #193a6010;
+  --pequeno: 0.75rem;
+  --espaco-1: 0.5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --espaco-4: 2rem;
+  --espaco-5: 3rem;
+  --raio: 0.65rem;
+  --raio-cartao: 1.25rem;
+  --duracao: 200ms;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1rem/1.6 var(--fonte);
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+input,
+select,
+textarea {
+  border-radius: var(--raio);
+}
+
+:focus-visible {
+  outline: 3px solid var(--secundaria);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0 0 var(--espaco-2);
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+h3 {
+  margin-top: var(--espaco-4);
+}
+
+h4 {
+  font-size: 1.1rem;
+}
+
+p {
+  color: var(--suave);
+}
+
+.cabecalho {
+  width: 100%;
+  min-height: 97px;
+  gap: 1rem;
+  max-width: 1120px;
+  margin: auto;
+  padding: var(--espaco-3) var(--espaco-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--borda);
+}
+
+.marca {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marca img {
+  display: block;
+  width: 110px;
+  height: 48px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.marca span {
+  font-weight: 800;
+  font-size: 2.8rem;
+  font-style: italic;
+  color: var(--primaria);
+  line-height: 1;
+}
+
+.selo {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--suave);
+  text-align: right;
+}
+
+main {
+  max-width: 1060px;
+  margin: auto;
+  padding: var(--espaco-5) var(--espaco-3);
+}
+
+.introducao {
+  max-width: 720px;
+}
+
+.sobretitulo {
+  color: var(--secundaria);
+  font-weight: bold;
+  font-size: var(--pequeno);
+  letter-spacing: 0.13em;
+}
+
+.introducao > p:not(.sobretitulo) {
+  max-width: 620px;
+  margin-top: var(--espaco-3);
+}
+
+footer {
+  max-width: 1060px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-2);
+  text-align: center;
+  color: var(--suave);
+  font-size: 0.8rem;
+  padding: var(--espaco-3) var(--espaco-3) var(--espaco-5);
+}
+
+.rodape-texto {
+  margin: 0;
+}
+
+.redes-sociais {
+  display: flex;
+  gap: var(--espaco-1);
+  flex-shrink: 0;
+}
+
+.redes-sociais a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  color: var(--primaria);
+  background: var(--superficie);
+  transition: background var(--duracao), color var(--duracao);
+}
+
+.redes-sociais a:hover {
+  background: var(--primaria);
+  color: var(--superficie);
+}
+
+button {
+  padding: 0.8rem var(--espaco-3);
+  border: 1px solid transparent;
+  font-weight: bold;
+  transition:
+  background var(--duracao),
+  transform var(--duracao);
+}
