@@ -10,20 +10,8 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <header class="cabecalho">
-      <div class="marca">
-        <img
-          id="logo"
-          src="assets/logo-amil.png"
-          alt="Amil"
-          onerror="
-            this.hidden = true;
-            document.getElementById('marca-texto').hidden = false;
-          "
-        /><span id="marca-texto" hidden>amil</span>
-      </div>
-      <span class="selo">FERRAMENTA DA CORRETORA</span>
-    </header>
+    <header class="cabecalho" data-marca="amil"></header>
+    <script src="js/cabecalho.js"></script>
     <main>
       <a class="voltar-planos" href="index.html">← Escolher outro plano</a>
       <section class="introducao">
