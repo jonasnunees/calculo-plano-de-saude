@@ -272,4 +272,4 @@ As marcas e os logos Amil e Bradesco Saúde, assim como a fonte Amil, pertencem 
 
 O arquivo `assets/logo-bradesco-saude.svg` foi extraído do SVG exibido no cabeçalho do [portal oficial Bradesco Saúde](https://www.bradescoseguros.com.br/clientes/produtos/plano-saude), consultado em 09/12/2026. A marca pertence ao respectivo titular e não é abrangida pela licença do código.
 
-A calculadora Bradesco Saúde usa o logo já incluído no projeto, destaques em `#CC092F` e fonte Arial. Os mesmos testes podem ser executados em `bradesco.html?testes=1`.
+A calculadora Bradesco Saúde usa o logo já incluído no projeto, destaques em `#CC092F` e fonte **Bradesco Sans**, obtida na [página oficial da marca](https://banco.bradesco/marca/index.shtm) em **09/12/2026**. Os pesos Regular (400), Bold (700) e Extra Bold (800) estão incluídos em WOFF2 em `assets/fonts/`, servidos pelo próprio site e aplicados a textos, títulos, campos e botões. A fonte pertence ao Bradesco e não é abrangida pela licença do código. Os mesmos testes podem ser executados em `bradesco.html?testes=1`.

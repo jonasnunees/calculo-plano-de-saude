@@ -1,3 +1,25 @@
+/* Bradesco Sans: webfonts disponibilizadas em https://banco.bradesco/marca/index.shtm */
+@font-face {
+  font-family: 'Bradesco Sans';
+  src: url('../assets/fonts/BradescoSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bradesco Sans';
+  src: url('../assets/fonts/BradescoSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bradesco Sans';
+  src: url('../assets/fonts/BradescoSans-XBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: 'Amil Typeface';
   src: url('../assets/fonts/AmilTypeface-Regular_WebOnly.woff2') format('woff2');
@@ -498,7 +520,7 @@ pre {
 
 /* Seleção de operadora */
 .pagina-inicial {
-  --fonte: Arial, Helvetica, sans-serif;
+  --fonte: "Bradesco Sans", Arial, Helvetica, sans-serif;
   --primaria: #303b60;
   --secundaria: #1a2340;
   min-height: 100vh;
@@ -530,13 +552,13 @@ pre {
   .pagina-inicial .cabecalho { gap: 1rem; }
 }
 
-/* Bradesco Saúde: cores da marca e tipografia do sistema. */
+/* Bradesco Saúde: cores da marca e tipografia oficial. */
 .pagina-bradesco {
   --primaria: #cc092f;
   --secundaria: #990724;
   --destaque: #cc092f;
   --fundo-azul: #fff0f3;
-  --fonte: Arial, Helvetica, sans-serif;
+  --fonte: "Bradesco Sans", Arial, Helvetica, sans-serif;
 }
 .pagina-bradesco .marca img { max-width: 160px; max-height: 72px; }
 .pagina-bradesco .marca span { font-size: 1.3rem; font-style: normal; }
