@@ -3,6 +3,8 @@
   "use strict";
 
   const cabecalho = document.querySelector("header[data-marca]");
+  if (!cabecalho) return;
+  cabecalho.replaceChildren();
   const marcas = {
     amil: { logo: "assets/logo-amil.png", nome: "Amil", largura: 110 },
     bradesco: { logo: "assets/logo-bradesco-saude.svg", nome: "Bradesco Saúde", largura: 160 },

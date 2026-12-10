@@ -1,0 +1,20 @@
+{
+  "amil": {
+    "PAGINA": "amil",
+    "OPERADORA": "Amil",
+    "BODY": "",
+    "EMPRESAS": "            <label class=\"opcao-empresa\"><input type=\"radio\" name=\"contrato\" value=\"amil-forhealth-mg\" checked /><span class=\"botao-empresa\">FORHEALTH MG</span></label>\n",
+    "CONTRATOS": "    <script src=\"js/contratos/amil-forhealth-mg.js\"></script>\n",
+    "IMAGEM": "desktop-formulario.png",
+    "DESCRICAO": "Calcule uma estimativa do primeiro boleto Amil, com proporcional, mensalidade e explicação dos valores por beneficiário."
+  },
+  "bradesco": {
+    "PAGINA": "bradesco",
+    "OPERADORA": "Bradesco Saúde",
+    "BODY": " class=\"pagina-bradesco\" data-operadora=\"bradesco\"",
+    "EMPRESAS": "            <label class=\"opcao-empresa\"><input type=\"radio\" name=\"contrato\" value=\"bradesco-forhealth-mg\" checked /><span class=\"botao-empresa\">FORHEALTH MG</span></label>\n            <label class=\"opcao-empresa\"><input type=\"radio\" name=\"contrato\" value=\"bradesco-medictraining\" /><span class=\"botao-empresa\">MEDICTRAINING</span></label>\n",
+    "CONTRATOS": "    <script src=\"js/contratos/bradesco-forhealth-mg.js\"></script>\n    <script src=\"js/contratos/bradesco-medictraining.js\"></script>\n",
+    "IMAGEM": "desktop-formulario-bradesco.png",
+    "DESCRICAO": "Calcule uma estimativa do primeiro boleto Bradesco Saúde, com seleção da empresa, proporcional e detalhamento por beneficiário."
+  }
+}

@@ -308,3 +308,9 @@ O corte da Amil/FORHEALTH MG está configurado do dia **4** ao dia **3**.
 No Bradesco, FORHEALTH MG tem corte do dia **11** ao dia **10** e MEDICTRAINING do dia **29** ao dia **28**, independentemente do mês. O vencimento não integra a estimativa:
 o proporcional depende da mensalidade, da data de início e do corte do contrato.
 A tela e a mensagem não solicitam nem estimam a data de vencimento.
+
+## 🛠️ Manutenção do HTML
+
+As calculadoras são geradas a partir de `templates/calculadora.html`, com os textos e contratos de cada operadora em `templates/operadoras.json`. Após editar essas fontes, execute `node scripts/build.cjs` e versione também `amil.html` e `bradesco.html`. O GitHub Pages continua servindo arquivos estáticos, sem dependências ou execução de build no navegador.
+
+Os dados preenchidos são processados no navegador. A política CSP restringe recursos à própria origem e bloqueia conexões e submissões de formulário. Proteção contra enquadramento exige o cabeçalho HTTP `Content-Security-Policy: frame-ancestors 'none'`, a ser configurado em uma hospedagem que permita cabeçalhos personalizados; essa diretiva não funciona via meta tag.

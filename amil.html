@@ -7,16 +7,26 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Calculadora de Boleto Amil (estimativa)</title>
+    <meta name="description" content="Calcule uma estimativa do primeiro boleto Amil, com proporcional, mensalidade e explicação dos valores por beneficiário." />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <link rel="canonical" href="https://jonasnunees.github.io/calculo-plano-de-saude/amil.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Calculadora de Boleto Amil (estimativa)" />
+    <meta property="og:description" content="Calcule uma estimativa do primeiro boleto Amil, com proporcional, mensalidade e explicação dos valores por beneficiário." />
+    <meta property="og:image" content="https://jonasnunees.github.io/calculo-plano-de-saude/docs/screenshots/desktop-formulario.png" />
+    <meta property="og:url" content="https://jonasnunees.github.io/calculo-plano-de-saude/amil.html" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <header class="cabecalho" data-marca="amil"></header>
-    <script src="js/cabecalho.js"></script>
+    <header class="cabecalho" data-marca="amil"><span class="marca-fallback">Amil</span></header>
+    <script src="js/cabecalho.js" defer></script>
     <main>
       <a class="voltar-planos" href="index.html">← Escolher outro plano</a>
       <section class="introducao">
         <p class="sobretitulo">CLAREZA NO PRIMEIRO BOLETO</p>
-        <h1>Seu primeiro boleto,<br />explicado em detalhes.</h1>
+        <h1>Seu primeiro boleto Amil,<br />explicado em detalhes.</h1>
         <p>
           Calcule o proporcional e a próxima mensalidade. Depois, copie uma
           explicação pronta para compartilhar com o cliente.
@@ -28,32 +38,35 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
       </section>
       <aside class="aviso-estimativa">
         <strong>Estimativa de valores</strong>
-        <p id="aviso-texto"></p>
+        <p id="aviso-texto">Os valores são estimativas. O valor definitivo é o do boleto emitido pela operadora.</p>
       </aside>
+      <noscript><p class="aviso-estimativa">Ative o JavaScript para utilizar a calculadora. Os cálculos são realizados neste navegador.</p></noscript>
+      <p id="inicializacao-status" role="status">A calculadora precisa concluir o carregamento para ser utilizada.</p>
       <form id="formulario" novalidate class="cartao">
+        <fieldset id="controles-calculadora" disabled>
+          <legend class="somente-leitor">Dados para calcular a estimativa</legend>
         <div class="titulo-secao">
           <span class="numero">01</span>
           <div>
             <h2>Dados dos beneficiários</h2>
-            <p>Informe os valores individuais do plano.</p>
+            <p>Informe os valores individuais do plano. Todos os campos de beneficiários e dias de corte são obrigatórios.</p>
           </div>
         </div>
-        <div class="selecao-empresa" role="group" aria-labelledby="empresa-rotulo">
-          <p id="empresa-rotulo" class="empresa-rotulo">Empresa do contrato</p>
-          <input type="hidden" id="contrato" name="contrato" value="amil-forhealth-mg" />
+        <fieldset class="selecao-empresa">
+          <legend class="empresa-rotulo">Empresa do contrato</legend>
           <div class="botoes-empresa">
-            <button type="button" class="botao-empresa" data-contrato="amil-forhealth-mg" aria-pressed="true">FORHEALTH MG</button>
+            <label class="opcao-empresa"><input type="radio" name="contrato" value="amil-forhealth-mg" checked /><span class="botao-empresa">FORHEALTH MG</span></label>
           </div>
-        </div>
+        </fieldset>
         <p id="contrato-atual"></p>
         <div class="campos cortes">
           <div class="campo">
             <label for="corte-inicio">Dia de corte de início do boleto</label>
-            <input id="corte-inicio" type="number" min="1" max="31" step="1" placeholder="Ex.: 4" required aria-describedby="corte-ajuda corte-erro" />
+            <input id="corte-inicio" name="corte-inicio" type="number" min="1" max="31" step="1" placeholder="Ex.: 4" required aria-describedby="corte-ajuda corte-erro" />
           </div>
           <div class="campo">
             <label for="corte-fim">Dia de corte de fim do boleto</label>
-            <input id="corte-fim" type="number" min="1" max="31" step="1" placeholder="Ex.: 3" required aria-describedby="corte-ajuda corte-erro" />
+            <input id="corte-fim" name="corte-fim" type="number" min="1" max="31" step="1" placeholder="Ex.: 3" required aria-describedby="corte-ajuda corte-erro" />
           </div>
         </div>
         <p id="corte-ajuda">Informe os dias de corte previstos no contrato. O fim deve ser o dia anterior ao início (ou 31 para início no dia 1).</p>
@@ -70,8 +83,9 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
           </button>
         </div>
         <p class="privacidade">
-          Seus dados ficam apenas nesta página. Nada é enviado a um servidor.
+          Os dados preenchidos são processados neste navegador e não são enviados pela calculadora.
         </p>
+        </fieldset>
       </form>
       <section
         id="resultado"
@@ -174,10 +188,11 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
         <path d="m6 12 6-6 6 6M12 6v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </button>
-    <div id="alertas" aria-live="polite" aria-relevant="additions"></div>
+    <div id="alertas"></div>
     <script src="js/config.js"></script>
     <script src="js/calculo.js"></script>
     <script src="js/contratos/amil-forhealth-mg.js"></script>
+
 
     <script src="js/mensagem.js"></script>
     <script src="js/alertas.js"></script>

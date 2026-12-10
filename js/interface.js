@@ -4,7 +4,7 @@
   let sequencia = 0,
     ultimoResultado = null;
   const datasPorContrato = {};
-  function contratoAtual() { return A.contratos[buscar("contrato").value]; }
+  function contratoAtual() { return A.contratos[document.querySelector('input[name="contrato"]:checked').value]; }
   // ===== PEQUENOS CONSTRUTORES =====
   // Localiza um elemento pelo identificador.
   function buscar(id) {
@@ -35,6 +35,10 @@
     input.name = chave;
     input.type = tipo;
     input.required = true;
+    input.addEventListener("input", () => {
+      input.removeAttribute("aria-invalid");
+      buscar(input.id + "-erro").textContent = "";
+    });
     if (chave === "mensalidade") {
       input.inputMode = "decimal";
       input.placeholder = "R$ 0,00";
@@ -57,7 +61,7 @@
     bloco.append(
       elemento(
         "legend",
-        primeiro ? "Beneficiário principal" : "Beneficiário adicional",
+        primeiro ? "Beneficiário principal" : "Beneficiário adicional " + id,
       ),
     );
     const campos = elemento("div", undefined, "campos");
@@ -72,6 +76,7 @@
     if (!primeiro) {
       const remover = elemento("button", "Remover", "botao-remover");
       remover.type = "button";
+      remover.setAttribute("aria-label", "Remover beneficiário adicional " + id);
       remover.addEventListener("click", () => {
         bloco.remove();
         invalidar();
@@ -224,7 +229,7 @@
     }
     if (copiado) {
       buscar("copia-status").textContent = "Mensagem copiada!";
-      A.alertas.mostrar("Mensagem copiada!", "sucesso");
+
     } else
       A.alertas.mostrar(
         "Não foi possível copiar automaticamente. A mensagem está selecionada: use Ctrl+C ou a opção Copiar do celular.",
@@ -258,6 +263,7 @@
     function atualizarCorte() {
       invalidar();
       buscar("corte-erro").textContent = "";
+      ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).removeAttribute("aria-invalid"));
       const inicio = buscar("corte-inicio").value;
       const fim = buscar("corte-fim").value;
       buscar("regra-ciclo").textContent = inicio && fim
@@ -265,12 +271,9 @@
         : "Ciclo conforme o contrato";
     }
     const camposContrato = ["corte-inicio", "corte-fim"];
-    let contratoSelecionado = buscar("contrato").value;
+    let contratoSelecionado = document.querySelector('input[name="contrato"]:checked').value;
     function carregarContrato() {
       const contrato = contratoAtual();
-      document.querySelectorAll("[data-contrato]").forEach((botao) => {
-        botao.setAttribute("aria-pressed", String(botao.dataset.contrato === contrato.id));
-      });
       const valores = datasPorContrato[contrato.id] || [contrato.inicio, contrato.fim];
       camposContrato.forEach((id, i) => {
         buscar(id).value = valores[i] ?? "";
@@ -280,16 +283,11 @@
       atualizarCorte();
     }
     camposContrato.forEach((id) => buscar(id).addEventListener("input", atualizarCorte));
-    buscar("contrato").addEventListener("change", () => {
-      datasPorContrato[contratoSelecionado] = camposContrato.map((id) => buscar(id).value);
-      contratoSelecionado = buscar("contrato").value;
-      carregarContrato();
-    });
-    document.querySelectorAll("[data-contrato]").forEach((botao) => {
-      botao.addEventListener("click", () => {
-        if (buscar("contrato").value === botao.dataset.contrato) return;
-        buscar("contrato").value = botao.dataset.contrato;
-        buscar("contrato").dispatchEvent(new Event("change"));
+    document.querySelectorAll('input[name="contrato"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        datasPorContrato[contratoSelecionado] = camposContrato.map((id) => buscar(id).value);
+        contratoSelecionado = radio.value;
+        carregarContrato();
       });
     });
     carregarContrato();
@@ -325,7 +323,7 @@
     buscar("limpar").addEventListener("click", () => {
       buscar("formulario").reset();
       Object.keys(datasPorContrato).forEach((id) => delete datasPorContrato[id]);
-      contratoSelecionado = buscar("contrato").value;
+      contratoSelecionado = document.querySelector('input[name="contrato"]:checked').value;
       carregarContrato();
       ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).removeAttribute("aria-invalid"));
       buscar("beneficiarios").replaceChildren();
@@ -335,6 +333,8 @@
       A.alertas.mostrar("Todos os dados foram limpos.", "informacao");
     });
     buscar("copiar").addEventListener("click", copiarMensagem);
+    buscar("controles-calculadora").disabled = false;
+    buscar("inicializacao-status").hidden = true;
   }
   A.interface = { iniciar };
 })(window.CalcPlanos);

@@ -9,7 +9,7 @@
   ) {
     const aviso = document.createElement("div");
     aviso.className = "toast " + tipo;
-    aviso.setAttribute("role", "alert");
+    aviso.setAttribute("role", tipo === "erro" ? "alert" : "status");
     const mensagem = document.createElement("span");
     mensagem.textContent =
       ({
