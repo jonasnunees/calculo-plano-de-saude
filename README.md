@@ -1,12 +1,14 @@
 <div align="center">
 
 <img src="assets/logo-amil.png" alt="Amil" width="150" />
+&nbsp;&nbsp;&nbsp;
+<img src="assets/logo-bradesco-saude.svg" alt="Bradesco Saúde" width="225" />
 
-# 🧮 Calculadora de Boleto Amil
+# 🧮 Cálculo — Planos de Saúde
 
 ### 💜 Seu primeiro boleto, explicado em detalhes.
 
-Estimativa do primeiro boleto de planos de saúde, com detalhamento por beneficiário e mensagem pronta para compartilhar com o cliente.
+Seleção de operadora e estimativa do primeiro boleto de planos de saúde, com detalhamento por beneficiário e mensagem pronta para compartilhar com o cliente. **Amil disponível; Bradesco Saúde em breve.**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
@@ -18,7 +20,7 @@ Estimativa do primeiro boleto de planos de saúde, com detalhamento por benefici
 
 </div>
 
-> ⚠️ **Esta ferramenta apresenta uma estimativa.** Implementa as regras fornecidas pela corretora. O valor oficial é exclusivamente o do boleto emitido pela Amil, que pode ser diferente. Não é um documento oficial da operadora.
+> ⚠️ **Esta ferramenta apresenta uma estimativa.** Implementa as regras fornecidas pela corretora. O valor oficial é exclusivamente o do boleto emitido pela operadora, que pode ser diferente. Não é um documento oficial da operadora.
 
 ## 🧭 Explore o projeto
 
@@ -38,9 +40,20 @@ O primeiro boleto pode reunir um período proporcional de utilização do plano 
 
 Pensada para o atendimento de uma corretora, permite simular titular e dependentes em uma única tela e transformar o resultado em uma explicação para o cliente. O acesso é pelo navegador, em computadores e celulares.
 
+## 🏥 Operadoras e navegação
+
+A página inicial apresenta dois cards para identificar a operadora do plano:
+
+| Operadora | Status | Acesso |
+| --- | --- | --- |
+| Amil | ✅ Calculadora disponível | [Abrir calculadora Amil](https://jonasnunees.github.io/calculo-plano-de-saude/amil.html) |
+| Bradesco Saúde | 🚧 Em breve | Card informativo na página inicial; cálculo ainda não implementado. |
+
+A calculadora Amil permite voltar à seleção de operadora. As regras descritas abaixo correspondem à implementação da Amil; as regras dos contratos Bradesco Saúde ainda serão implementadas.
+
 ## 📸 Telas da aplicação
 
-Capturas reais com **dados fictícios de demonstração**. No celular, a tabela preserva suas colunas com rolagem horizontal.
+Capturas da **calculadora Amil**, com **dados fictícios de demonstração**. No celular, a tabela preserva suas colunas com rolagem horizontal.
 
 ### 🖥️ Desktop — formulário
 
@@ -65,7 +78,7 @@ Capturas reais com **dados fictícios de demonstração**. No celular, a tabela 
 | 🧮 Cálculo automático | Proporcional, mensalidade cheia, total por pessoa e total agregado. |
 | 🗓️ Ciclos e vencimentos | Identificação dos períodos e vencimento de cada beneficiário. |
 | 🔎 Memória de cálculo | Explicação dos dias, períodos e valores considerados. |
-| 💬 Mensagem para o cliente | Texto para copiar e colar no WhatsApp, com responsável opcional. |
+| 💬 Mensagem para o cliente | Texto com o detalhamento para copiar e colar no WhatsApp. |
 | ✅ Validação | Erros associados aos campos e avisos para datas distantes. |
 | 🔄 Resultados atualizados | Alterar os dados oculta a estimativa anterior e limpa a mensagem antiga. |
 | 🧹 Limpar tudo | Reinício do preenchimento da simulação. |
@@ -75,8 +88,8 @@ Capturas reais com **dados fictícios de demonstração**. No celular, a tabela 
 ### 🚀 Como usar no site
 
 1. Acesse a **[calculadora online](https://jonasnunees.github.io/calculo-plano-de-saude/)**.
-2. Informe, se desejar, o nome do cliente ou responsável.
-3. Preencha nome, mensalidade e início do plano de cada beneficiário.
+2. Selecione **Amil** na página inicial. O card Bradesco Saúde está sinalizado como **Em breve**.
+3. Informe os dias de corte de início e fim previstos no contrato e preencha nome, mensalidade e início do plano de cada beneficiário. Os exemplos **4** e **3** são placeholders, sem valores pré-preenchidos.
 4. Clique em **Calcular estimativa** e confira o detalhamento.
 5. Use **Copiar mensagem** e cole a explicação no WhatsApp.
 
@@ -86,11 +99,11 @@ Capturas reais com **dados fictícios de demonstração**. No celular, a tabela 
 
 | Regra | Comportamento |
 | --- | --- |
-| 📅 Ciclo | Do dia **04** de um mês ao dia **03** do seguinte. |
+| 📅 Ciclo | Dias de início e fim informados no formulário conforme o contrato. O fim deve ser o dia anterior ao início (ou 31 quando o início for 1). |
 | 🔢 Contagem | Inclui a data de início e o último dia do período proporcional. |
 | ➗ Base | Mensalidade ÷ **30 dias** × dias proporcionais. |
 | 🛑 Limite | O proporcional não ultrapassa uma mensalidade. |
-| 🗓️ Início no dia 04 | Uma mensalidade inteira, inclusive em fevereiro. A memória exibe os dias civis do ciclo. |
+| 🗓️ Início no primeiro dia do ciclo | Uma mensalidade inteira, inclusive em fevereiro. A memória exibe os dias civis do ciclo. |
 | ➕ Ciclo seguinte | Soma exatamente **uma mensalidade cheia** do ciclo imediatamente seguinte. |
 | 💰 Arredondamento | Por beneficiário, em centavos, com meio centavo para cima. A diária não é arredondada antes da multiplicação. |
 | ⏰ Vencimento | Primeiro dia **01 estritamente posterior** ao início. Começando no dia 01, vence no dia 01 do mês seguinte. |
@@ -98,7 +111,7 @@ Capturas reais com **dados fictícios de demonstração**. No celular, a tabela 
 
 ### 📝 Exemplo prático
 
-Dois beneficiários com início em **08/12/2026**: **27 dias proporcionais**, até **03/01/2027**, e vencimento em **01/01/2027**.
+Exemplo Amil com corte informado de **04 a 03**, para dois beneficiários com início em **08/12/2026**: **27 dias proporcionais**, até **03/01/2027**, e vencimento em **01/01/2027**.
 
 | Beneficiário | Mensalidade | Proporcional | Mensalidade seguinte | Total estimado |
 | --- | ---: | ---: | ---: | ---: |
@@ -157,9 +170,10 @@ flowchart TD
 
 | Caminho | Responsabilidade |
 | --- | --- |
-| 📄 `index.html` | Página principal, formulário, resultado e carregamento dos scripts. |
+| 📄 `index.html` | Página inicial com os cards Amil e Bradesco Saúde. |
+| 🧮 `amil.html` | Calculadora Amil: formulário, resultado e carregamento dos scripts. |
 | 🎨 `css/style.css` | Identidade visual, componentes, responsividade e foco. |
-| ⚙️ `js/config.js` | Constantes de ciclo, base, vencimento, precisão e aviso. |
+| ⚙️ `js/config.js` | Configuração de referência, base, vencimento, precisão e aviso; os cortes da simulação são informados no formulário. |
 | 🧮 `js/calculo.js` | Moeda, datas, ciclos, proporcional, vencimento e totais. |
 | 💬 `js/mensagem.js` | Períodos e composição da mensagem para o cliente. |
 | 🔔 `js/alertas.js` | Exibição e gerenciamento dos alertas. |
@@ -167,7 +181,8 @@ flowchart TD
 | 🖥️ `js/interface.js` | Campos dinâmicos, eventos, resultados, cópia e volta ao topo. |
 | 🧪 `js/testes.js` | Cenários automatizados com valores esperados e obtidos. |
 | ▶️ `js/main.js` | Inicialização e ativação opcional do painel de testes. |
-| 🖼️ `assets/logo-amil.png` | Logo da interface. |
+| 🖼️ `assets/logo-amil.png` | Logo Amil. |
+| 🖼️ `assets/logo-bradesco-saude.svg` | Logo Bradesco Saúde no card da página inicial. |
 | 🔤 `assets/fonts/AmilTypeface-Regular_WebOnly.woff2` | Fonte da identidade visual. |
 | 📸 `docs/screenshots/` | Capturas desktop e mobile utilizadas neste README. |
 | 🚀 `.nojekyll` | Publicação direta dos arquivos estáticos no Pages. |
@@ -250,10 +265,8 @@ Desenvolvido por **Jonas Nunes** 💜
 
 Código disponível sob a **[licença MIT](LICENSE)** — copyright **2026 Jonas Nunes**.
 
-A marca, o logo e a fonte Amil pertencem aos respectivos titulares; a licença do código não concede direitos sobre esses recursos.
+As marcas e os logos Amil e Bradesco Saúde, assim como a fonte Amil, pertencem aos respectivos titulares; a licença do código não concede direitos sobre esses recursos.
 
-### Seleção de operadora
-
-A página inicial (`index.html`) apresenta os cards Amil e Bradesco Saúde. A calculadora Amil fica em `amil.html`, com navegação de volta à seleção. O Bradesco Saúde está sinalizado como **Em breve**, até a implementação das regras dos contratos.
+### 🏥 Recurso visual Bradesco Saúde
 
 O arquivo `assets/logo-bradesco-saude.svg` foi extraído do SVG exibido no cabeçalho do [portal oficial Bradesco Saúde](https://www.bradescoseguros.com.br/clientes/produtos/plano-saude), consultado em 09/12/2026. A marca pertence ao respectivo titular e não é abrangida pela licença do código.
