@@ -216,7 +216,7 @@ O Pages entrega os arquivos estáticos. A calculadora não envia os campos a um 
 
 ## 🧪 Qualidade e testes
 
-A suíte própria verifica as regras sem depender dos campos da interface. Consulte o **[painel de testes no site](https://jonasnunees.github.io/calculo-plano-de-saude/?testes=1)** ou execute `CalcAmil.testes.executar()` no console. Cada verificação mostra nome, esperado, obtido e sucesso ou falha.
+A suíte própria verifica as regras sem depender dos campos da interface. Consulte o **[painel de testes no site](https://jonasnunees.github.io/calculo-plano-de-saude/amil.html?testes=1)** ou execute `CalcAmil.testes.executar()` no console. Cada verificação mostra nome, esperado, obtido e sucesso ou falha.
 
 ### ✅ Cenários cobertos
 
@@ -251,3 +251,9 @@ Desenvolvido por **Jonas Nunes** 💜
 Código disponível sob a **[licença MIT](LICENSE)** — copyright **2026 Jonas Nunes**.
 
 A marca, o logo e a fonte Amil pertencem aos respectivos titulares; a licença do código não concede direitos sobre esses recursos.
+
+### Seleção de operadora
+
+A página inicial (`index.html`) apresenta os cards Amil e Bradesco Saúde. A calculadora Amil fica em `amil.html`, com navegação de volta à seleção. O Bradesco Saúde está sinalizado como **Em breve**, até a implementação das regras dos contratos.
+
+O arquivo `assets/logo-bradesco-saude.svg` foi extraído do SVG exibido no cabeçalho do [portal oficial Bradesco Saúde](https://www.bradescoseguros.com.br/clientes/produtos/plano-saude), consultado em 09/12/2026. A marca pertence ao respectivo titular e não é abrangida pela licença do código.
