@@ -326,3 +326,5 @@ Os dados preenchidos são processados no navegador. A política CSP restringe re
 As páginas carregam `reset.css`, `global.css`, os estilos da página e, por último, `responsive.css`, por links diretos, sem `@import`. As calculadoras compartilham `calculadora.css` e carregam somente o tema da sua operadora. A página inicial usa `inicio.css`. As fontes Bradesco Sans ficam declaradas em `global.css`, pois atendem à página inicial e ao Bradesco; a fonte Amil fica em `amil.css`.
 
 Ao atualizar a estrutura das calculadoras, edite `templates/calculadora.html` e execute `node scripts/build.cjs` para gerar `amil.html` e `bradesco.html`.
+
+As medidas compartilhadas de conteúdo, tipografia, espaçamento e foco ficam em `global.css`. As variáveis da calculadora relacionam tamanho, afastamento e camadas dos componentes flutuantes; medidas exclusivas permanecem junto ao componente. Os breakpoints estão documentados em `responsive.css`. Em JavaScript, a configuração centraliza a base padrão, os limites dos avisos e a rolagem para exibir o botão de topo; os dias de corte pertencem aos contratos.

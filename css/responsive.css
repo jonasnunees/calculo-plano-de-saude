@@ -1,5 +1,6 @@
 /* Breakpoints existentes e preferência por movimento reduzido. Carregar por último. */
 
+/* 720px: espaço para três campos e rodapé horizontal. */
 @media (min-width: 720px) {
   footer {
     flex-direction: row;
@@ -17,20 +18,20 @@
   }
 }
 
-
-
+/* 700px: espaço para os dois campos de corte lado a lado. */
 @media (min-width: 700px) {
   .campos.cortes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* Até 639px: cards das operadoras em uma coluna. */
 @media (max-width: 639px) {
   .planos {
     grid-template-columns: 1fr;
   }
   .plano-card {
-    padding: 1.5rem;
+    padding: var(--espaco-3);
   }
 }
 

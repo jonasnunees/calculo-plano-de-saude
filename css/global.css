@@ -51,6 +51,14 @@
   --raio: 0.65rem;
   --raio-cartao: 1.25rem;
   --duracao: 200ms;
+  --largura-conteudo: 1060px;
+  --altura-marca: 48px;
+  --fonte-auxiliar: 0.8rem;
+  --fonte-rotulo: 0.85rem;
+  --fonte-corpo-menor: 0.9rem;
+  --controle-padding-vertical: 0.8rem;
+  --foco-espessura: 3px;
+  --foco-afastamento: 3px;
 }
 
 html {
@@ -75,8 +83,8 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--secundaria);
-  outline-offset: 3px;
+  outline: var(--foco-espessura) solid var(--secundaria);
+  outline-offset: var(--foco-afastamento);
 }
 
 h1,
@@ -113,7 +121,7 @@ p {
 .cabecalho {
   width: 100%;
   min-height: 97px;
-  gap: 1rem;
+  gap: var(--espaco-2);
   max-width: 1120px;
   margin: auto;
   padding: var(--espaco-3) var(--espaco-3);
@@ -124,7 +132,7 @@ p {
 }
 
 .marca {
-  height: 48px;
+  height: var(--altura-marca);
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -133,7 +141,7 @@ p {
 .marca img {
   display: block;
   width: 110px;
-  height: 48px;
+  height: var(--altura-marca);
   object-fit: contain;
   object-position: left center;
 }
@@ -154,7 +162,7 @@ p {
 }
 
 main {
-  max-width: 1060px;
+  max-width: var(--largura-conteudo);
   margin: auto;
   padding: var(--espaco-5) var(--espaco-3);
 }
@@ -176,7 +184,7 @@ main {
 }
 
 footer {
-  max-width: 1060px;
+  max-width: var(--largura-conteudo);
   margin: auto;
   display: flex;
   flex-direction: column;
@@ -184,7 +192,7 @@ footer {
   gap: var(--espaco-2);
   text-align: center;
   color: var(--suave);
-  font-size: 0.8rem;
+  font-size: var(--fonte-auxiliar);
   padding: var(--espaco-3) var(--espaco-3) var(--espaco-5);
 }
 
@@ -216,7 +224,7 @@ footer {
 }
 
 button {
-  padding: 0.8rem var(--espaco-3);
+  padding: var(--controle-padding-vertical) var(--espaco-3);
   border: 1px solid transparent;
   font-weight: bold;
   transition:

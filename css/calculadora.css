@@ -1,5 +1,16 @@
 /* Componentes compartilhados pelas calculadoras Amil e Bradesco. */
 
+/* Valores compartilhados apenas entre os componentes flutuantes da calculadora. */
+.pagina-amil,
+.pagina-bradesco {
+  --topo-tamanho: 48px;
+  --flutuantes-afastamento: var(--espaco-2);
+  --flutuantes-intervalo: var(--espaco-2);
+  --camada-voltar-topo: 9;
+  --camada-alertas: calc(var(--camada-voltar-topo) + 1);
+  --empresa-largura-base: 200px;
+}
+
 .regras {
   display: flex;
   flex-wrap: wrap;
@@ -12,7 +23,7 @@
   color: var(--primaria);
   padding: var(--espaco-1) var(--espaco-2);
   border-radius: var(--raio);
-  font-size: 0.85rem;
+  font-size: var(--fonte-rotulo);
 }
 
 .cartao {
@@ -37,7 +48,7 @@
 
 .titulo-secao p {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--fonte-corpo-menor);
 }
 
 .numero {
@@ -56,7 +67,7 @@
 }
 
 .aviso-estimativa p {
-  font-size: 0.9rem;
+  font-size: var(--fonte-corpo-menor);
   margin: var(--espaco-1) 0 0;
   color: var(--texto);
 }
@@ -64,7 +75,7 @@
 label {
   display: block;
   font-weight: bold;
-  font-size: 0.85rem;
+  font-size: var(--fonte-rotulo);
   margin-bottom: var(--espaco-1);
 }
 
@@ -75,7 +86,7 @@ textarea {
   border: 1px solid var(--borda);
   background: var(--superficie);
   color: var(--texto);
-  padding: 0.8rem var(--espaco-2);
+  padding: var(--controle-padding-vertical) var(--espaco-2);
   min-width: 0;
 }
 
@@ -112,7 +123,7 @@ legend {
 .erro-campo {
   display: block;
   color: var(--erro);
-  font-size: 0.8rem;
+  font-size: var(--fonte-auxiliar);
   margin-top: var(--espaco-1);
 }
 
@@ -192,7 +203,7 @@ button:hover {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: var(--fonte-rotulo);
   text-align: left;
 }
 
@@ -225,18 +236,18 @@ tfoot {
 }
 
 .memoria-item p {
-  font-size: 0.9rem;
+  font-size: var(--fonte-corpo-menor);
 }
 
 .voltar-topo {
   position: fixed;
-  bottom: calc(var(--espaco-2) + env(safe-area-inset-bottom, 0px));
-  right: calc(var(--espaco-2) + env(safe-area-inset-right, 0px));
-  z-index: 9;
+  bottom: calc(var(--flutuantes-afastamento) + env(safe-area-inset-bottom, 0px));
+  right: calc(var(--flutuantes-afastamento) + env(safe-area-inset-right, 0px));
+  z-index: var(--camada-voltar-topo);
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: var(--topo-tamanho);
+  height: var(--topo-tamanho);
   padding: 0;
   border-radius: 50%;
   box-shadow: var(--sombra);
@@ -244,10 +255,10 @@ tfoot {
 
 #alertas {
   position: fixed;
-  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--flutuantes-afastamento) + var(--topo-tamanho) + var(--flutuantes-intervalo) + env(safe-area-inset-bottom, 0px));
   right: var(--espaco-2);
   width: min(440px, calc(100% - 2rem));
-  z-index: 10;
+  z-index: var(--camada-alertas);
   display: grid;
   gap: var(--espaco-1);
   max-height: 70vh;
@@ -322,14 +333,14 @@ textarea {
 pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-size: 0.8rem;
+  font-size: var(--fonte-auxiliar);
 }
 
 .voltar-planos {
   display: inline-block;
   color: var(--primaria);
   text-decoration: none;
-  margin-bottom: 2rem;
+  margin-bottom: var(--espaco-4);
   font-weight: bold;
 }
 
@@ -338,7 +349,7 @@ pre {
 }
 
 .empresa-rotulo {
-  font-size: .85rem;
+  font-size: var(--fonte-rotulo);
   font-weight: bold;
   color: var(--texto);
   margin-bottom: var(--espaco-1);
@@ -352,7 +363,7 @@ pre {
 }
 
 .botao-empresa {
-  flex: 1 1 200px;
+  flex: 1 1 var(--empresa-largura-base);
   background: var(--superficie);
   color: var(--primaria);
   border: 2px solid var(--borda);
@@ -391,7 +402,7 @@ pre {
 
 .opcao-empresa {
   position: relative;
-  flex: 1 1 200px;
+  flex: 1 1 var(--empresa-largura-base);
   margin: 0;
   cursor: pointer;
 }
@@ -399,13 +410,13 @@ pre {
 .opcao-empresa .botao-empresa {
   display: block;
   text-align: center;
-  padding: .8rem 1.5rem;
+  padding: var(--controle-padding-vertical) var(--espaco-3);
   border-radius: var(--raio);
 }
 
 .opcao-empresa input:focus-visible + .botao-empresa {
-  outline: 3px solid var(--secundaria);
-  outline-offset: 3px;
+  outline: var(--foco-espessura) solid var(--secundaria);
+  outline-offset: var(--foco-afastamento);
 }
 
 #controles-calculadora:disabled {

@@ -139,7 +139,7 @@
       "Cálculo com base fixa: " +
         moeda(item.mensalidade) +
         " ÷ " +
-        A.config.BASE_DIAS +
+        item.baseDias +
         " × " +
         item.dias +
         ". Valor proporcional cobrado: " +
@@ -154,7 +154,7 @@
       );
     if (item.cicloInteiro)
       textos.push(
-        "Início no primeiro dia do ciclo: o proporcional equivale à mensalidade cheia, inclusive nos ciclos com menos de 30 dias.",
+        "Início no primeiro dia do ciclo: o proporcional equivale à mensalidade cheia, inclusive nos ciclos com menos de " + item.baseDias + " dias.",
       );
     textos.push(
       "Uma mensalidade cheia incluída: ciclo " +
@@ -241,7 +241,7 @@
   function iniciar() {
     const voltarTopo = buscar("voltar-topo");
     function atualizarVoltarTopo() {
-      voltarTopo.hidden = window.scrollY < 300;
+      voltarTopo.hidden = window.scrollY < A.config.ROLAGEM_EXIBIR_TOPO;
     }
     window.addEventListener("scroll", atualizarVoltarTopo, { passive: true });
     atualizarVoltarTopo();
@@ -274,6 +274,7 @@
     let contratoSelecionado = document.querySelector('input[name="contrato"]:checked').value;
     function carregarContrato() {
       const contrato = contratoAtual();
+      buscar("regra-base").textContent = "Base de " + contrato.baseDias + " dias";
       const valores = datasPorContrato[contrato.id] || [contrato.inicio, contrato.fim];
       camposContrato.forEach((id, i) => {
         buscar(id).value = valores[i] ?? "";

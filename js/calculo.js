@@ -113,6 +113,7 @@
       corte,
     );
     return {
+      baseDias,
       nome: dados.nome.trim(),
       mensalidade,
       inicio,

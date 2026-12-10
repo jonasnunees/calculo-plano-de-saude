@@ -11,7 +11,7 @@
     if (!nome) erros.nome = "Informe o nome do beneficiário.";
     if (mensalidade === null || mensalidade <= 0)
       erros.mensalidade =
-        "Informe uma mensalidade maior que zero, como 975,50 (até 2 casas decimais).";
+        "Informe uma mensalidade maior que zero, como 975,50 (até " + A.config.CASAS_DECIMAIS + " casas decimais).";
     if (!inicio) erros.inicio = "Informe uma data de início válida.";
     if (inicio) {
       const passado = new Date(
@@ -20,13 +20,13 @@
         hoje.getDate(),
       );
       if (A.calculo.numeroDia(inicio) < A.calculo.numeroDia(passado))
-        avisos.push(nome + ": início há mais de 12 meses. Confira a data.");
+        avisos.push(nome + ": início há mais de " + A.config.MESES_ALERTA + " meses. Confira a data.");
       if (
         A.calculo.numeroDia(inicio) - A.calculo.numeroDia(hoje) >
         A.config.DIAS_ALERTA
       )
         avisos.push(
-          nome + ": início a mais de 90 dias no futuro. Confira a data.",
+          nome + ": início a mais de " + A.config.DIAS_ALERTA + " dias no futuro. Confira a data.",
         );
     }
     return {
