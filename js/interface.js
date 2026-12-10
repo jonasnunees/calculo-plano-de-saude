@@ -209,10 +209,7 @@
     buscar("total").textContent = buscar("total-tabela").textContent = moeda(
       resultado.total,
     );
-    buscar("mensagem").value = A.mensagem.montarMensagem(
-      resultado,
-      buscar("responsavel").value,
-    );
+    buscar("mensagem").value = A.mensagem.montarMensagem(resultado);
     buscar("resultado").hidden = buscar("compartilhar").hidden = false;
     buscar("titulo-resultado").focus();
   }
@@ -270,21 +267,37 @@
     adicionarBeneficiario();
     buscar("adicionar").addEventListener("click", adicionarBeneficiario);
     buscar("beneficiarios").addEventListener("input", invalidar);
-    buscar("responsavel").addEventListener("input", () => {
-      if (ultimoResultado)
-        buscar("mensagem").value = A.mensagem.montarMensagem(
-          ultimoResultado,
-          buscar("responsavel").value,
-        );
-      buscar("copia-status").textContent = "";
-    });
+    function atualizarCorte() {
+      invalidar();
+      buscar("corte-erro").textContent = "";
+      const inicio = buscar("corte-inicio").value;
+      const fim = buscar("corte-fim").value;
+      buscar("regra-ciclo").textContent = inicio && fim
+        ? "Ciclo " + inicio.padStart(2, "0") + " → " + fim.padStart(2, "0")
+        : "Ciclo conforme o contrato";
+    }
+    ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).addEventListener("input", atualizarCorte));
     buscar("formulario").addEventListener("submit", (evento) => {
       evento.preventDefault();
       invalidar();
+      const corte = {
+        inicio: Number(buscar("corte-inicio").value),
+        fim: Number(buscar("corte-fim").value),
+      };
+      try {
+        A.calculo.validarCorte(corte);
+        buscar("corte-erro").textContent = "";
+        ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).setAttribute("aria-invalid", "false"));
+      } catch (erro) {
+        buscar("corte-erro").textContent = erro.message;
+        ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).setAttribute("aria-invalid", "true"));
+        buscar("corte-inicio").focus();
+        return;
+      }
       const dados = lerFormulario();
       if (!dados) return;
       try {
-        ultimoResultado = A.calculo.calcularBoleto(dados);
+        ultimoResultado = A.calculo.calcularBoleto(dados, corte);
         mostrarResultado(ultimoResultado);
         A.alertas.mostrar("Estimativa calculada com sucesso.", "sucesso");
       } catch (erro) {
@@ -293,6 +306,8 @@
     });
     buscar("limpar").addEventListener("click", () => {
       buscar("formulario").reset();
+      atualizarCorte();
+      ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).removeAttribute("aria-invalid"));
       buscar("beneficiarios").replaceChildren();
       buscar("alertas").replaceChildren();
       adicionarBeneficiario();

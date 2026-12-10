@@ -62,12 +62,26 @@
     );
   }
   // Localiza o ciclo que contém a data recebida.
-  function descobrirCicloDaData(data) {
-    const mes = data.getMonth() - (data.getDate() < C.DIA_INICIO_CICLO ? 1 : 0);
-    return {
-      inicio: new Date(data.getFullYear(), mes, C.DIA_INICIO_CICLO),
-      fim: new Date(data.getFullYear(), mes + 1, C.DIA_FIM_CICLO),
-    };
+  function validarCorte(corte) {
+    const { inicio, fim } = corte;
+    if (!Number.isInteger(inicio) || !Number.isInteger(fim) ||
+        inicio < 1 || inicio > 31 || fim < 1 || fim > 31 ||
+        fim !== (inicio === 1 ? 31 : inicio - 1))
+      throw new Error("Informe dias de corte entre 1 e 31. O fim deve ser o dia anterior ao início (31 para início no dia 1).");
+    return corte;
+  }
+  function dataCorte(ano, mes, dia) {
+    return new Date(ano, mes, Math.min(dia, new Date(ano, mes + 1, 0).getDate()));
+  }
+  function descobrirCicloDaData(data, corte = { inicio: C.DIA_INICIO_CICLO, fim: C.DIA_FIM_CICLO }) {
+    validarCorte(corte);
+    const ano = data.getFullYear();
+    let mes = data.getMonth();
+    if (data < dataCorte(ano, mes, corte.inicio)) mes--;
+    const inicio = dataCorte(ano, mes, corte.inicio);
+    const proximo = dataCorte(ano, mes + 1, corte.inicio);
+    const fim = new Date(proximo.getFullYear(), proximo.getMonth(), proximo.getDate() - 1);
+    return { inicio, fim };
   }
   // Encontra o primeiro dia de vencimento estritamente posterior ao início.
   function descobrirVencimento(data) {
@@ -79,7 +93,7 @@
   }
   // ===== CÁLCULO EM INTEIROS =====
   // Recebe dados validados e devolve os períodos e valores de um beneficiário.
-  function calcularBeneficiario(dados) {
+  function calcularBeneficiario(dados, corte) {
     const inicio = lerData(dados.inicio);
     const mensalidade = dados.mensalidade;
     if (
@@ -92,22 +106,19 @@
       throw new Error(
         "Beneficiário inválido. Confira nome, mensalidade e data.",
       );
-    const ciclo = descobrirCicloDaData(inicio);
+    const ciclo = descobrirCicloDaData(inicio, corte);
     const dias = numeroDia(ciclo.fim) - numeroDia(inicio) + 1;
     // Divisão inteira com meio para cima: não arredondamos o valor diário.
     const numerador = BigInt(mensalidade) * BigInt(dias);
     const base = BigInt(C.BASE_DIAS);
     const bruto = Number((numerador * 2n + base) / (base * 2n));
-    const cicloInteiro = inicio.getDate() === C.DIA_INICIO_CICLO;
+    const cicloInteiro = numeroDia(inicio) === numeroDia(ciclo.inicio);
     const proporcional = cicloInteiro
       ? mensalidade
       : Math.min(bruto, mensalidade);
     const cicloCheio = descobrirCicloDaData(
-      new Date(
-        ciclo.fim.getFullYear(),
-        ciclo.fim.getMonth(),
-        C.DIA_INICIO_CICLO,
-      ),
+      new Date(ciclo.fim.getFullYear(), ciclo.fim.getMonth(), ciclo.fim.getDate() + 1),
+      corte,
     );
     return {
       nome: dados.nome.trim(),
@@ -124,16 +135,17 @@
     };
   }
   // Soma os valores já arredondados; nunca recalcula o proporcional sobre a soma.
-  function calcularBoleto(beneficiarios) {
+  function calcularBoleto(beneficiarios, corte) {
     if (!beneficiarios.length)
       throw new Error("Adicione pelo menos um beneficiário.");
-    const itens = beneficiarios.map(calcularBeneficiario);
+    const itens = beneficiarios.map((dados) => calcularBeneficiario(dados, corte));
     const total = itens.reduce((soma, item) => soma + item.total, 0);
     if (!Number.isSafeInteger(total))
       throw new Error("O total ultrapassa o limite de precisão.");
     return { itens, total };
   }
   A.calculo = {
+    validarCorte,
     lerData,
     lerCentavos,
     moeda,

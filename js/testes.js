@@ -160,7 +160,7 @@
         "Maria",
       );
       return (
-        t.includes("Maria") &&
+        t.startsWith("Olá!") &&
         t.includes("1.853,45") &&
         t.includes(A.config.AVISO)
       );

@@ -5,8 +5,8 @@
   function periodo(ciclo) {
     return A.calculo.dataBr(ciclo.inicio) + " a " + A.calculo.dataBr(ciclo.fim);
   }
-  // Recebe o resultado e o responsável opcional; devolve texto corrido, sem enviar nada.
-  function montarMensagem(resultado, responsavel) {
+  // Recebe o resultado; devolve texto corrido, sem enviar nada.
+  function montarMensagem(resultado) {
     const { moeda, dataBr } = A.calculo;
     const varios = resultado.itens.length > 1;
     const trechos = resultado.itens.map(
@@ -37,7 +37,7 @@
             : ""),
     );
     return (
-      (responsavel.trim() ? "Olá, " + responsavel.trim() + "!" : "Olá!") +
+      "Olá!" +
       " 😊 Segue a estimativa do primeiro boleto " +
       (varios ? "dos beneficiários." : "do beneficiário.") +
       "\n\n" +

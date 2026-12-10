@@ -33,7 +33,7 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
           explicação pronta para compartilhar com o cliente.
         </p>
         <div class="regras">
-          <span>Ciclo 04 → 03</span><span>Base de 30 dias</span
+          <span id="regra-ciclo">Ciclo conforme o contrato</span><span>Base de 30 dias</span
           ><span>Vencimento dia 01</span>
         </div>
       </section>
@@ -49,15 +49,18 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
             <p>Informe os valores individuais do plano.</p>
           </div>
         </div>
-        <label for="responsavel"
-          >Nome do cliente/responsável
-          <span class="opcional">(opcional)</span></label
-        ><input
-          id="responsavel"
-          type="text"
-          autocomplete="name"
-          placeholder="Como devemos cumprimentar o cliente?"
-        />
+        <div class="campos cortes">
+          <div class="campo">
+            <label for="corte-inicio">Dia de corte de início do boleto</label>
+            <input id="corte-inicio" type="number" min="1" max="31" step="1" placeholder="Ex.: 4" required aria-describedby="corte-ajuda corte-erro" />
+          </div>
+          <div class="campo">
+            <label for="corte-fim">Dia de corte de fim do boleto</label>
+            <input id="corte-fim" type="number" min="1" max="31" step="1" placeholder="Ex.: 3" required aria-describedby="corte-ajuda corte-erro" />
+          </div>
+        </div>
+        <p id="corte-ajuda">Informe os dias de corte previstos no contrato. O fim deve ser o dia anterior ao início (ou 31 para início no dia 1).</p>
+        <span id="corte-erro" class="erro-campo" role="status"></span>
         <div id="beneficiarios"></div>
         <button type="button" id="adicionar" class="botao-secundario">
           + Adicionar novo beneficiário
