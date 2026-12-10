@@ -5,12 +5,11 @@
     id: "amil-forhealth-mg",
     operadora: "Amil",
     empresa: "FORHEALTH MG",
-    inicio: null,
-    fim: null,
-    vencimento: null,
+    inicio: 4,
+    fim: 3,
     baseDias: 30,
     calcular(beneficiarios, regras) {
-      return A.calculo.calcularBoleto(beneficiarios, regras, regras.vencimento, this.baseDias);
+      return A.calculo.calcularBoleto(beneficiarios, regras, this.baseDias);
     },
   });
 })(window.CalcPlanos);

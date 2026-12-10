@@ -31,7 +31,6 @@
         A.mensagem.periodo(i.ciclo),
         i.dias,
         A.mensagem.periodo(i.cicloCheio),
-        c.dataBr(i.vencimento),
         i.proporcional,
         i.total,
       ];
@@ -53,7 +52,6 @@
         "04/11/2026 a 03/12/2026",
         2,
         "04/12/2026 a 03/01/2027",
-        "01/01/2027",
         6503,
         104053,
       ],
@@ -73,7 +71,6 @@
         "04/01/2027 a 03/02/2027",
         15,
         "04/02/2027 a 03/03/2027",
-        "01/02/2027",
         48775,
         146325,
       ],
@@ -85,7 +82,6 @@
         "04/02/2027 a 03/03/2027",
         22,
         "04/03/2027 a 03/04/2027",
-        "01/03/2027",
         71537,
         169087,
       ],
@@ -103,11 +99,6 @@
         const i = c.calcularBeneficiario(pessoa("2027-02-04"));
         return [i.dias, i.proporcional, i.total];
       },
-    );
-    conferir(
-      "Início no próprio dia 01: vencimento no mês seguinte",
-      "01/01/2027",
-      () => c.dataBr(c.calcularBeneficiario(pessoa("2026-12-01")).vencimento),
     );
     conferir(
       "Dízima arredondada por pessoa",
@@ -144,9 +135,6 @@
         return true;
       }
     });
-    conferir("Ano novo: período e vencimento", "01/01/2027", () =>
-      c.dataBr(c.calcularBeneficiario(pessoa("2026-12-31")).vencimento),
-    );
     conferir("Avisos de datas distantes não bloqueiam", [0, 1], () => {
       const r = A.validacao.validarBeneficiario(
         { nome: "Teste", mensalidade: "10", inicio: "2028-01-01" },
@@ -183,18 +171,12 @@
       try { c.validarCorte({ inicio: 10, fim: 8 }); return false; }
       catch (_) { return true; }
     });
-    conferir("Vencimento dia 31 ajustado ao fim de fevereiro", "28/02/2027", () =>
-      c.dataBr(c.descobrirVencimento(c.lerData("2027-02-10"), 31)),
-    );
-    conferir("Vencimento no próprio dia passa ao mês seguinte", "15/03/2027", () =>
-      c.dataBr(c.descobrirVencimento(c.lerData("2027-02-15"), 15)),
-    );
     Object.values(A.contratos).forEach((contrato) => {
-      conferir("Contrato independente: " + contrato.id, [30000, "15/02/2027"], () => {
+      conferir("Contrato independente: " + contrato.id, 30000, () => {
         const r = contrato.calcular([pessoa("2027-02-10", 30000)], {
-          inicio: 10, fim: 9, vencimento: 15,
+          inicio: 10, fim: 9,
         }).itens[0];
-        return [r.proporcional, c.dataBr(r.vencimento)];
+        return r.proporcional;
       });
     });
     console.table(resultados);

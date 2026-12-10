@@ -13,7 +13,6 @@ window.CalcAmil = window.CalcPlanos; // Compatibilidade com o console e integra√
     DIA_INICIO_CICLO: 4,
     DIA_FIM_CICLO: 3,
     BASE_DIAS: 30,
-    DIA_VENCIMENTO: 1,
     CASAS_DECIMAIS: 2,
     MESES_ALERTA: 12,
     DIAS_ALERTA: 90,

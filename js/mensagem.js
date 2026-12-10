@@ -13,9 +13,7 @@
       (item) =>
         "Para *" +
         item.nome +
-        "*, o primeiro boleto vence em *" +
-        dataBr(item.vencimento) +
-        "* e reúne o proporcional de " +
+        "*, o primeiro boleto reúne o proporcional de " +
         dataBr(item.inicio) +
         " a " +
         dataBr(item.ciclo.fim) +
@@ -44,9 +42,7 @@
       (resultado.contrato ? "Contrato: " + resultado.contrato + "\n\n" : "") +
       trechos.join("\n\n") +
       "\n\n*Total estimado " +
-      (new Set(resultado.itens.map((i) => dataBr(i.vencimento))).size > 1
-        ? "dos boletos"
-        : "do boleto") +
+      "do boleto" +
       ": " +
       moeda(resultado.total) +
       "*." +

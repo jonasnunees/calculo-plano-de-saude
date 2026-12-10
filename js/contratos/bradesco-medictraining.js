@@ -7,10 +7,9 @@
     empresa: "MEDICTRAINING",
     inicio: null,
     fim: null,
-    vencimento: null,
     baseDias: 30,
     calcular(beneficiarios, regras) {
-      return A.calculo.calcularBoleto(beneficiarios, regras, regras.vencimento, this.baseDias);
+      return A.calculo.calcularBoleto(beneficiarios, regras, this.baseDias);
     },
   });
 })(window.CalcPlanos);

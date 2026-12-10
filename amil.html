@@ -35,7 +35,7 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
         </p>
         <div class="regras">
           <span id="regra-ciclo">Ciclo conforme o contrato</span><span>Base de 30 dias</span
-          ><span id="regra-vencimento">Vencimento conforme o contrato</span>
+          >
         </div>
       </section>
       <aside class="aviso-estimativa">
@@ -67,10 +67,6 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
             <label for="corte-fim">Dia de corte de fim do boleto</label>
             <input id="corte-fim" type="number" min="1" max="31" step="1" placeholder="Ex.: 3" required aria-describedby="corte-ajuda corte-erro" />
           </div>
-          <div class="campo">
-            <label for="dia-vencimento">Dia de vencimento do boleto</label>
-            <input id="dia-vencimento" type="number" min="1" max="31" step="1" placeholder="Informe o dia" required aria-describedby="corte-erro" />
-          </div>
         </div>
         <p id="corte-ajuda">Informe os dias de corte previstos no contrato. O fim deve ser o dia anterior ao início (ou 31 para início no dia 1).</p>
         <span id="corte-erro" class="erro-campo" role="status"></span>
@@ -99,7 +95,7 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
           <span class="numero">02</span>
           <div>
             <h2 id="titulo-resultado" tabindex="-1">Resultado da estimativa</h2>
-            <p id="vencimentos"></p>
+            <p id="resultado-contrato"></p>
           </div>
         </div>
         <div class="resumo">

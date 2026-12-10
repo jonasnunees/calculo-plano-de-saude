@@ -83,17 +83,9 @@
     const fim = new Date(proximo.getFullYear(), proximo.getMonth(), proximo.getDate() - 1);
     return { inicio, fim };
   }
-  // Encontra o primeiro dia de vencimento estritamente posterior ao início.
-  function descobrirVencimento(data, dia = C.DIA_VENCIMENTO) {
-    if (!Number.isInteger(dia) || dia < 1 || dia > 31)
-      throw new Error("Informe um dia de vencimento entre 1 e 31.");
-    const mes = data.getMonth();
-    const candidato = dataCorte(data.getFullYear(), mes, dia);
-    return candidato > data ? candidato : dataCorte(data.getFullYear(), mes + 1, dia);
-  }
   // ===== CÁLCULO EM INTEIROS =====
   // Recebe dados validados e devolve os períodos e valores de um beneficiário.
-  function calcularBeneficiario(dados, corte, vencimento = C.DIA_VENCIMENTO, baseDias = C.BASE_DIAS) {
+  function calcularBeneficiario(dados, corte, baseDias = C.BASE_DIAS) {
     const inicio = lerData(dados.inicio);
     const mensalidade = dados.mensalidade;
     if (
@@ -130,15 +122,14 @@
       limitado: numerador > BigInt(mensalidade) * base,
       cicloInteiro,
       cicloCheio,
-      vencimento: descobrirVencimento(inicio, vencimento),
       total: proporcional + mensalidade,
     };
   }
   // Soma os valores já arredondados; nunca recalcula o proporcional sobre a soma.
-  function calcularBoleto(beneficiarios, corte, vencimento = C.DIA_VENCIMENTO, baseDias = C.BASE_DIAS) {
+  function calcularBoleto(beneficiarios, corte, baseDias = C.BASE_DIAS) {
     if (!beneficiarios.length)
       throw new Error("Adicione pelo menos um beneficiário.");
-    const itens = beneficiarios.map((dados) => calcularBeneficiario(dados, corte, vencimento, baseDias));
+    const itens = beneficiarios.map((dados) => calcularBeneficiario(dados, corte, baseDias));
     const total = itens.reduce((soma, item) => soma + item.total, 0);
     if (!Number.isSafeInteger(total))
       throw new Error("O total ultrapassa o limite de precisão.");
@@ -152,7 +143,6 @@
     dataBr,
     numeroDia,
     descobrirCicloDaData,
-    descobrirVencimento,
     calcularBeneficiario,
     calcularBoleto,
   };

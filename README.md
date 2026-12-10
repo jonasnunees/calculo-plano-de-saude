@@ -283,10 +283,18 @@ A Amil atende o contrato **FORHEALTH MG**. Na página do Bradesco, selecione
 Cada contrato tem seu arquivo em `js/contratos/`: `amil-forhealth-mg.js`,
 `bradesco-forhealth-mg.js` e `bradesco-medictraining.js`. Esses arquivos definem
 empresa, operadora, datas e base de cálculo; `js/calculo.js` mantém as operações
-compartilhadas de datas e valores. As datas dos contratos permanecem em aberto e
-os campos de corte e vencimento precisam ser preenchidos na tela.
+compartilhadas de datas e valores. O corte da Amil é de 4 a 3; os cortes do Bradesco permanecem em aberto.
+Os campos de corte podem ser editados na tela.
 
 Ao alternar a empresa no Bradesco, os dias informados são mantidos separadamente
 por contrato enquanto a página estiver aberta. O resultado anterior é ocultado
 e a mensagem identifica o contrato usado. “Limpar tudo” apaga também essas datas.
-Vencimentos em dias inexistentes no mês usam o último dia daquele mês.
+
+
+
+### Atualização das regras dos contratos
+
+O corte da Amil/FORHEALTH MG está configurado do dia **4** ao dia **3**.
+Os cortes do Bradesco permanecem em aberto. O vencimento não integra a estimativa:
+o proporcional depende da mensalidade, da data de início e do corte do contrato.
+A tela e a mensagem não solicitam nem estimam a data de vencimento.

@@ -163,8 +163,6 @@
         moeda(item.mensalidade) +
         " = " +
         moeda(item.total) +
-        ". Vencimento: " +
-        dataBr(item.vencimento) +
         ".",
     );
     textos.forEach((texto) => bloco.append(elemento("p", texto)));
@@ -194,21 +192,8 @@
       buscar("linhas-resultado").append(linha);
       mostrarMemoria(item);
     });
-    const datas = [
-      ...new Set(resultado.itens.map((item) => dataBr(item.vencimento))),
-    ];
-    buscar("vencimentos").textContent =
-      datas.length === 1
-        ? "Vencimento do primeiro boleto: " + datas[0]
-        : "Vencimentos por beneficiário: " +
-          resultado.itens
-            .map((item) => item.nome + ": " + dataBr(item.vencimento))
-            .join("; ") +
-          ". Os valores correspondem a boletos com vencimentos diferentes.";
-    buscar("rotulo-total").textContent =
-      datas.length === 1
-        ? "Total estimado do boleto"
-        : "Total estimado dos boletos";
+    buscar("resultado-contrato").textContent = resultado.contrato;
+    buscar("rotulo-total").textContent = "Total estimado do boleto";
     buscar("total").textContent = buscar("total-tabela").textContent = moeda(
       resultado.total,
     );
@@ -273,24 +258,20 @@
     function atualizarCorte() {
       invalidar();
       buscar("corte-erro").textContent = "";
-      buscar("dia-vencimento").removeAttribute("aria-invalid");
-      const vencimento = buscar("dia-vencimento").value;
-      buscar("regra-vencimento").textContent = vencimento
-        ? "Vencimento dia " + vencimento.padStart(2, "0") : "Vencimento conforme o contrato";
       const inicio = buscar("corte-inicio").value;
       const fim = buscar("corte-fim").value;
       buscar("regra-ciclo").textContent = inicio && fim
         ? "Ciclo " + inicio.padStart(2, "0") + " → " + fim.padStart(2, "0")
         : "Ciclo conforme o contrato";
     }
-    const camposContrato = ["corte-inicio", "corte-fim", "dia-vencimento"];
+    const camposContrato = ["corte-inicio", "corte-fim"];
     let contratoSelecionado = buscar("contrato").value;
     function carregarContrato() {
       const contrato = contratoAtual();
       document.querySelectorAll("[data-contrato]").forEach((botao) => {
         botao.setAttribute("aria-pressed", String(botao.dataset.contrato === contrato.id));
       });
-      const valores = datasPorContrato[contrato.id] || [contrato.inicio, contrato.fim, contrato.vencimento];
+      const valores = datasPorContrato[contrato.id] || [contrato.inicio, contrato.fim];
       camposContrato.forEach((id, i) => {
         buscar(id).value = valores[i] ?? "";
         buscar(id).removeAttribute("aria-invalid");
@@ -318,16 +299,14 @@
       const corte = {
         inicio: Number(buscar("corte-inicio").value),
         fim: Number(buscar("corte-fim").value),
-        vencimento: Number(buscar("dia-vencimento").value),
       };
       try {
         A.calculo.validarCorte(corte);
-        A.calculo.descobrirVencimento(new Date(), corte.vencimento);
         buscar("corte-erro").textContent = "";
-        ["corte-inicio", "corte-fim", "dia-vencimento"].forEach((id) => buscar(id).setAttribute("aria-invalid", "false"));
+        ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).setAttribute("aria-invalid", "false"));
       } catch (erro) {
         buscar("corte-erro").textContent = erro.message;
-        ["corte-inicio", "corte-fim", "dia-vencimento"].forEach((id) => buscar(id).setAttribute("aria-invalid", "true"));
+        ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).setAttribute("aria-invalid", "true"));
         buscar("corte-inicio").focus();
         return;
       }
@@ -348,7 +327,7 @@
       Object.keys(datasPorContrato).forEach((id) => delete datasPorContrato[id]);
       contratoSelecionado = buscar("contrato").value;
       carregarContrato();
-      ["corte-inicio", "corte-fim", "dia-vencimento"].forEach((id) => buscar(id).removeAttribute("aria-invalid"));
+      ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).removeAttribute("aria-invalid"));
       buscar("beneficiarios").replaceChildren();
       buscar("alertas").replaceChildren();
       adicionarBeneficiario();
