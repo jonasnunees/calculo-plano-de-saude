@@ -75,6 +75,7 @@ body {
 }
 button,
 input,
+select,
 textarea {
   font: inherit;
 }
@@ -83,6 +84,7 @@ button {
 }
 button,
 input,
+select,
 textarea {
   border-radius: var(--raio);
 }
@@ -258,6 +260,7 @@ label {
   margin-bottom: var(--espaco-1);
 }
 input,
+select,
 textarea {
   width: 100%;
   border: 1px solid var(--borda);
@@ -267,6 +270,7 @@ textarea {
   min-width: 0;
 }
 input:focus,
+select:focus,
 textarea:focus {
   border-color: var(--secundaria);
 }
@@ -562,3 +566,33 @@ pre {
 }
 .pagina-bradesco .marca img { max-width: 160px; max-height: 72px; }
 .pagina-bradesco .marca span { font-size: 1.3rem; font-style: normal; }
+
+/* Escolha da empresa do contrato. */
+.empresa-rotulo {
+  font-size: .85rem;
+  font-weight: bold;
+  color: var(--texto);
+  margin-bottom: var(--espaco-1);
+}
+.botoes-empresa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1);
+  margin-bottom: var(--espaco-2);
+}
+.botao-empresa {
+  flex: 1 1 200px;
+  background: var(--superficie);
+  color: var(--primaria);
+  border: 2px solid var(--borda);
+}
+.botao-empresa:hover {
+  border-color: var(--primaria);
+  background: var(--fundo-azul);
+}
+.botao-empresa[aria-pressed="true"] {
+  background: var(--primaria);
+  border-color: var(--primaria);
+  color: var(--superficie);
+  box-shadow: inset 0 -3px 0 #0002;
+}

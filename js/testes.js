@@ -183,6 +183,20 @@
       try { c.validarCorte({ inicio: 10, fim: 8 }); return false; }
       catch (_) { return true; }
     });
+    conferir("Vencimento dia 31 ajustado ao fim de fevereiro", "28/02/2027", () =>
+      c.dataBr(c.descobrirVencimento(c.lerData("2027-02-10"), 31)),
+    );
+    conferir("Vencimento no próprio dia passa ao mês seguinte", "15/03/2027", () =>
+      c.dataBr(c.descobrirVencimento(c.lerData("2027-02-15"), 15)),
+    );
+    Object.values(A.contratos).forEach((contrato) => {
+      conferir("Contrato independente: " + contrato.id, [30000, "15/02/2027"], () => {
+        const r = contrato.calcular([pessoa("2027-02-10", 30000)], {
+          inicio: 10, fim: 9, vencimento: 15,
+        }).itens[0];
+        return [r.proporcional, c.dataBr(r.vencimento)];
+      });
+    });
     console.table(resultados);
     return resultados;
   }

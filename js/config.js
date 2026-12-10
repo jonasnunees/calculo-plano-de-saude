@@ -7,6 +7,7 @@ window.CalcAmil = window.CalcPlanos; // Compatibilidade com o console e integra√
   const operadora = document.body.dataset.operadora === "bradesco"
     ? "Bradesco Sa√∫de" : "Amil";
   // ===== CONSTANTES E TEXTOS =====
+  A.contratos = {};
   A.config = Object.freeze({
     OPERADORA: operadora,
     DIA_INICIO_CICLO: 4,

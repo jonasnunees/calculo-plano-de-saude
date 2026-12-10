@@ -273,3 +273,20 @@ As marcas e os logos Amil e Bradesco Saúde, assim como a fonte Amil, pertencem 
 O arquivo `assets/logo-bradesco-saude.svg` foi extraído do SVG exibido no cabeçalho do [portal oficial Bradesco Saúde](https://www.bradescoseguros.com.br/clientes/produtos/plano-saude), consultado em 09/12/2026. A marca pertence ao respectivo titular e não é abrangida pela licença do código.
 
 A calculadora Bradesco Saúde usa o logo já incluído no projeto, destaques em `#CC092F` e fonte **Bradesco Sans**, obtida na [página oficial da marca](https://banco.bradesco/marca/index.shtm) em **09/12/2026**. Os pesos Regular (400), Bold (700) e Extra Bold (800) estão incluídos em WOFF2 em `assets/fonts/`, servidos pelo próprio site e aplicados a textos, títulos, campos e botões. A fonte pertence ao Bradesco e não é abrangida pela licença do código. Os mesmos testes podem ser executados em `bradesco.html?testes=1`.
+
+
+### Contratos e manutenção das regras
+
+A Amil atende o contrato **FORHEALTH MG**. Na página do Bradesco, selecione
+**FORHEALTH MG** ou **MEDICTRAINING** antes de calcular.
+
+Cada contrato tem seu arquivo em `js/contratos/`: `amil-forhealth-mg.js`,
+`bradesco-forhealth-mg.js` e `bradesco-medictraining.js`. Esses arquivos definem
+empresa, operadora, datas e base de cálculo; `js/calculo.js` mantém as operações
+compartilhadas de datas e valores. As datas dos contratos permanecem em aberto e
+os campos de corte e vencimento precisam ser preenchidos na tela.
+
+Ao alternar a empresa no Bradesco, os dias informados são mantidos separadamente
+por contrato enquanto a página estiver aberta. O resultado anterior é ocultado
+e a mensagem identifica o contrato usado. “Limpar tudo” apaga também essas datas.
+Vencimentos em dias inexistentes no mês usam o último dia daquele mês.

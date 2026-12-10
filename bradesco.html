@@ -35,7 +35,7 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
         </p>
         <div class="regras">
           <span id="regra-ciclo">Ciclo conforme o contrato</span><span>Base de 30 dias</span
-          ><span>Vencimento dia 01</span>
+          ><span id="regra-vencimento">Vencimento conforme o contrato</span>
         </div>
       </section>
       <aside class="aviso-estimativa">
@@ -50,6 +50,15 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
             <p>Informe os valores individuais do plano.</p>
           </div>
         </div>
+        <div class="selecao-empresa" role="group" aria-labelledby="empresa-rotulo">
+          <p id="empresa-rotulo" class="empresa-rotulo">Empresa do contrato</p>
+          <input type="hidden" id="contrato" name="contrato" value="bradesco-forhealth-mg" />
+          <div class="botoes-empresa">
+            <button type="button" class="botao-empresa" data-contrato="bradesco-forhealth-mg" aria-pressed="true">FORHEALTH MG</button>
+            <button type="button" class="botao-empresa" data-contrato="bradesco-medictraining" aria-pressed="false">MEDICTRAINING</button>
+          </div>
+        </div>
+        <p id="contrato-atual"></p>
         <div class="campos cortes">
           <div class="campo">
             <label for="corte-inicio">Dia de corte de início do boleto</label>
@@ -58,6 +67,10 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
           <div class="campo">
             <label for="corte-fim">Dia de corte de fim do boleto</label>
             <input id="corte-fim" type="number" min="1" max="31" step="1" placeholder="Ex.: 3" required aria-describedby="corte-ajuda corte-erro" />
+          </div>
+          <div class="campo">
+            <label for="dia-vencimento">Dia de vencimento do boleto</label>
+            <input id="dia-vencimento" type="number" min="1" max="31" step="1" placeholder="Informe o dia" required aria-describedby="corte-erro" />
           </div>
         </div>
         <p id="corte-ajuda">Informe os dias de corte previstos no contrato. O fim deve ser o dia anterior ao início (ou 31 para início no dia 1).</p>
@@ -181,6 +194,9 @@ vêm por último. A ordem permite abrir este arquivo por duplo clique, sem servi
     <div id="alertas" aria-live="polite" aria-relevant="additions"></div>
     <script src="js/config.js"></script>
     <script src="js/calculo.js"></script>
+    <script src="js/contratos/bradesco-forhealth-mg.js"></script>
+    <script src="js/contratos/bradesco-medictraining.js"></script>
+
     <script src="js/mensagem.js"></script>
     <script src="js/alertas.js"></script>
     <script src="js/validacao.js"></script>

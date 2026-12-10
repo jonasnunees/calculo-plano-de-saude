@@ -84,16 +84,16 @@
     return { inicio, fim };
   }
   // Encontra o primeiro dia de vencimento estritamente posterior ao início.
-  function descobrirVencimento(data) {
-    return new Date(
-      data.getFullYear(),
-      data.getMonth() + (data.getDate() >= C.DIA_VENCIMENTO ? 1 : 0),
-      C.DIA_VENCIMENTO,
-    );
+  function descobrirVencimento(data, dia = C.DIA_VENCIMENTO) {
+    if (!Number.isInteger(dia) || dia < 1 || dia > 31)
+      throw new Error("Informe um dia de vencimento entre 1 e 31.");
+    const mes = data.getMonth();
+    const candidato = dataCorte(data.getFullYear(), mes, dia);
+    return candidato > data ? candidato : dataCorte(data.getFullYear(), mes + 1, dia);
   }
   // ===== CÁLCULO EM INTEIROS =====
   // Recebe dados validados e devolve os períodos e valores de um beneficiário.
-  function calcularBeneficiario(dados, corte) {
+  function calcularBeneficiario(dados, corte, vencimento = C.DIA_VENCIMENTO, baseDias = C.BASE_DIAS) {
     const inicio = lerData(dados.inicio);
     const mensalidade = dados.mensalidade;
     if (
@@ -110,7 +110,7 @@
     const dias = numeroDia(ciclo.fim) - numeroDia(inicio) + 1;
     // Divisão inteira com meio para cima: não arredondamos o valor diário.
     const numerador = BigInt(mensalidade) * BigInt(dias);
-    const base = BigInt(C.BASE_DIAS);
+    const base = BigInt(baseDias);
     const bruto = Number((numerador * 2n + base) / (base * 2n));
     const cicloInteiro = numeroDia(inicio) === numeroDia(ciclo.inicio);
     const proporcional = cicloInteiro
@@ -130,15 +130,15 @@
       limitado: numerador > BigInt(mensalidade) * base,
       cicloInteiro,
       cicloCheio,
-      vencimento: descobrirVencimento(inicio),
+      vencimento: descobrirVencimento(inicio, vencimento),
       total: proporcional + mensalidade,
     };
   }
   // Soma os valores já arredondados; nunca recalcula o proporcional sobre a soma.
-  function calcularBoleto(beneficiarios, corte) {
+  function calcularBoleto(beneficiarios, corte, vencimento = C.DIA_VENCIMENTO, baseDias = C.BASE_DIAS) {
     if (!beneficiarios.length)
       throw new Error("Adicione pelo menos um beneficiário.");
-    const itens = beneficiarios.map((dados) => calcularBeneficiario(dados, corte));
+    const itens = beneficiarios.map((dados) => calcularBeneficiario(dados, corte, vencimento, baseDias));
     const total = itens.reduce((soma, item) => soma + item.total, 0);
     if (!Number.isSafeInteger(total))
       throw new Error("O total ultrapassa o limite de precisão.");

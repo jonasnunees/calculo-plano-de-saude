@@ -3,6 +3,8 @@
   "use strict";
   let sequencia = 0,
     ultimoResultado = null;
+  const datasPorContrato = {};
+  function contratoAtual() { return A.contratos[buscar("contrato").value]; }
   // ===== PEQUENOS CONSTRUTORES =====
   // Localiza um elemento pelo identificador.
   function buscar(id) {
@@ -171,6 +173,7 @@
   // Exibe os resultados e a mensagem com os mesmos valores já arredondados.
   function mostrarResultado(resultado) {
     const { moeda, dataBr } = A.calculo;
+    buscar("contrato-atual").textContent = resultado.contrato;
     buscar("linhas-resultado").replaceChildren();
     buscar("memoria").replaceChildren();
     resultado.itens.forEach((item) => {
@@ -270,34 +273,70 @@
     function atualizarCorte() {
       invalidar();
       buscar("corte-erro").textContent = "";
+      buscar("dia-vencimento").removeAttribute("aria-invalid");
+      const vencimento = buscar("dia-vencimento").value;
+      buscar("regra-vencimento").textContent = vencimento
+        ? "Vencimento dia " + vencimento.padStart(2, "0") : "Vencimento conforme o contrato";
       const inicio = buscar("corte-inicio").value;
       const fim = buscar("corte-fim").value;
       buscar("regra-ciclo").textContent = inicio && fim
         ? "Ciclo " + inicio.padStart(2, "0") + " → " + fim.padStart(2, "0")
         : "Ciclo conforme o contrato";
     }
-    ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).addEventListener("input", atualizarCorte));
+    const camposContrato = ["corte-inicio", "corte-fim", "dia-vencimento"];
+    let contratoSelecionado = buscar("contrato").value;
+    function carregarContrato() {
+      const contrato = contratoAtual();
+      document.querySelectorAll("[data-contrato]").forEach((botao) => {
+        botao.setAttribute("aria-pressed", String(botao.dataset.contrato === contrato.id));
+      });
+      const valores = datasPorContrato[contrato.id] || [contrato.inicio, contrato.fim, contrato.vencimento];
+      camposContrato.forEach((id, i) => {
+        buscar(id).value = valores[i] ?? "";
+        buscar(id).removeAttribute("aria-invalid");
+      });
+      buscar("contrato-atual").textContent = contrato.operadora + " — " + contrato.empresa;
+      atualizarCorte();
+    }
+    camposContrato.forEach((id) => buscar(id).addEventListener("input", atualizarCorte));
+    buscar("contrato").addEventListener("change", () => {
+      datasPorContrato[contratoSelecionado] = camposContrato.map((id) => buscar(id).value);
+      contratoSelecionado = buscar("contrato").value;
+      carregarContrato();
+    });
+    document.querySelectorAll("[data-contrato]").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        if (buscar("contrato").value === botao.dataset.contrato) return;
+        buscar("contrato").value = botao.dataset.contrato;
+        buscar("contrato").dispatchEvent(new Event("change"));
+      });
+    });
+    carregarContrato();
     buscar("formulario").addEventListener("submit", (evento) => {
       evento.preventDefault();
       invalidar();
       const corte = {
         inicio: Number(buscar("corte-inicio").value),
         fim: Number(buscar("corte-fim").value),
+        vencimento: Number(buscar("dia-vencimento").value),
       };
       try {
         A.calculo.validarCorte(corte);
+        A.calculo.descobrirVencimento(new Date(), corte.vencimento);
         buscar("corte-erro").textContent = "";
-        ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).setAttribute("aria-invalid", "false"));
+        ["corte-inicio", "corte-fim", "dia-vencimento"].forEach((id) => buscar(id).setAttribute("aria-invalid", "false"));
       } catch (erro) {
         buscar("corte-erro").textContent = erro.message;
-        ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).setAttribute("aria-invalid", "true"));
+        ["corte-inicio", "corte-fim", "dia-vencimento"].forEach((id) => buscar(id).setAttribute("aria-invalid", "true"));
         buscar("corte-inicio").focus();
         return;
       }
       const dados = lerFormulario();
       if (!dados) return;
       try {
-        ultimoResultado = A.calculo.calcularBoleto(dados, corte);
+        const contrato = contratoAtual();
+        ultimoResultado = contrato.calcular(dados, corte);
+        ultimoResultado.contrato = contrato.operadora + " — " + contrato.empresa;
         mostrarResultado(ultimoResultado);
         A.alertas.mostrar("Estimativa calculada com sucesso.", "sucesso");
       } catch (erro) {
@@ -306,8 +345,10 @@
     });
     buscar("limpar").addEventListener("click", () => {
       buscar("formulario").reset();
-      atualizarCorte();
-      ["corte-inicio", "corte-fim"].forEach((id) => buscar(id).removeAttribute("aria-invalid"));
+      Object.keys(datasPorContrato).forEach((id) => delete datasPorContrato[id]);
+      contratoSelecionado = buscar("contrato").value;
+      carregarContrato();
+      ["corte-inicio", "corte-fim", "dia-vencimento"].forEach((id) => buscar(id).removeAttribute("aria-invalid"));
       buscar("beneficiarios").replaceChildren();
       buscar("alertas").replaceChildren();
       adicionarBeneficiario();

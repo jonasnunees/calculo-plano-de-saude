@@ -41,6 +41,7 @@
       " 😊 Segue a estimativa do primeiro boleto " +
       (varios ? "dos beneficiários." : "do beneficiário.") +
       "\n\n" +
+      (resultado.contrato ? "Contrato: " + resultado.contrato + "\n\n" : "") +
       trechos.join("\n\n") +
       "\n\n*Total estimado " +
       (new Set(resultado.itens.map((i) => dataBr(i.vencimento))).size > 1
